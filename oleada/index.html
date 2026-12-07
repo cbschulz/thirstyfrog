@@ -15,7 +15,8 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;paddi
 .logo{font-weight:800;font-size:15px;color:var(--gd);white-space:nowrap}.logo span{color:var(--p)}
 .me{font-size:13px;border:1px solid #ddd;background:#fff;border-radius:20px;padding:6px 10px;font:inherit;font-weight:700;cursor:pointer}
 .hero{background:linear-gradient(135deg,#2a0d45,#4D1979);color:#fff;border-radius:20px;padding:24px 18px;margin:14px 0}
-.hero small{font-size:11px;font-weight:800;letter-spacing:.08em;opacity:.85}
+.hero small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;opacity:.85}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pills .live{margin-top:0}
 .hero h1{font-size:clamp(26px,7vw,40px);margin:6px 0 6px;line-height:1.05}.hero p{margin:0;font-size:15px;opacity:.92}
 .chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}.chips span{background:#ffffff26;padding:6px 10px;border-radius:20px;font-size:13px;max-width:100%}
 .chips b{font-weight:800}
@@ -64,8 +65,8 @@ button:disabled{opacity:.45;cursor:default}
 <header><div class="wrap"><div class="logo">Torii<span> · Oleada</span></div><button class="me" id="meBtn" type="button">Who are you?</button></div></header>
 <main class="wrap">
 <section class="hero">
-<small>OLEADA · GOLD TEES · 6,780 YARDS · FRONT 9</small>
-<span class="live" id="live">PRE-ROUND</span>
+<small>OLEADA GOLF CLUB · LOS CABOS · GOLD TEES · 6,780 YARDS</small>
+<div class="pills"><span class="live" id="live">PRE-ROUND</span><span class="live" id="tee">Tue Dec 8 · 10:00 AM Cabo</span></div>
 <h1>Team DiLaura v Team Saarloos</h1>
 <p>2-man best ball, net. Two matches on the front nine. A win is 1 point, a halve is 0.5. Play tokens only.</p>
 <div class="model">Odds: net-score sim from the handicaps</div>
@@ -79,7 +80,7 @@ button:disabled{opacity:.45;cursor:default}
 <p class="sub" id="strokeLine"></p>
 <div class="card" id="cup"></div>
 <h2>Markets</h2>
-<p class="sub">Price is the sim. A buy locks that price. Winners split the pot by shares. One-sided markets refund. A market locks when its result is closed out.</p>
+<p class="sub">Price is the sim, and the price you buy is the price you keep. Pre-round bets lock at 10:00 AM Cabo on Tue Dec 8. After tee time, each match stays open until that match is closed out. Winners split the pot by shares. One-sided markets refund. Play tokens only.</p>
 <div id="markets"></div>
 <h2>Leaderboard</h2>
 <p class="sub">Tokens on hand. Open stakes are still riding.</p>
@@ -93,7 +94,7 @@ button:disabled{opacity:.45;cursor:default}
 <h2>Score entry</h2>
 <p class="sub">Gross scores. Net, best ball, and the match status calculate themselves. A dot is a stroke.</p>
 <div id="scard"></div>
-<p class="sub">Front-nine par 4, 5, 4, 3, 4, 5, 4, 3, 4 is on every published Oleada card. Stroke index 5, 3, 11, 15, 17, 1, 13, 9, 7 is GolfCore’s hole handicap. Gold is 6,780 yards, par 72, rating 73.5 / 136. Gold hole yardages were not on that card. The index shown there sits next to the White yardages, so it is the course handicap, not a separate Gold-only index. Strokes fall on holes whose index is within the player’s full-round number.</p>
+<p class="sub">Oleada Golf Club, Los Cabos (published as Oleada Golf Links, Cabo San Lucas). Front-nine par 4, 5, 4, 3, 4, 5, 4, 3, 4 is on every published card. Stroke index 5, 3, 11, 15, 17, 1, 13, 9, 7 is GolfCore’s hole handicap. Gold is 6,780 yards, par 72, rating 73.5 / 136. Gold hole yardages were not on that card. The index shown there sits next to the White yardages, so it is the course handicap, not a separate Gold-only index. Strokes fall on holes whose index is within the player’s full-round number.</p>
 </div>
 <div class="disc"><b>Play tokens only.</b> They have no cash value. Nothing on this page is a wager, and nobody is paid in money.</div>
 </main>
@@ -121,7 +122,7 @@ button:disabled{opacity:.45;cursor:default}
 import {
   PLAYERS, TEAMS, SESSIONS, holeBy, strokesOn, allMatches, pair, playerLabel, cupId,
   matchState, statusText, cupState, priceBoard, applyHole, emptyState, norm, estPay,
-  payMap, sidesOf, balances, START, frontStrokes
+  payMap, sidesOf, balances, START, frontStrokes, TEE_MS, bettingPhase
 } from './model.js';
 
 const DB = 'https://thirstyfrog-e2aed-default-rtdb.firebaseio.com';
@@ -248,8 +249,10 @@ function render() {
   const c = balances(S);
   const any = SESSIONS.some(session => session.matches.some(m => matchState(m, session, S.scores).thru > 0));
   const allDone = SESSIONS.every(session => cupState(session, S.scores).closed);
-  $('live').textContent = allDone ? 'FINAL' : any ? 'LIVE' : 'PRE-ROUND';
-  $('live').className = 'live' + (any && !allDone ? ' on' : '');
+  const pre = bettingPhase(Date.now(), false) === 'pre';
+  $('live').textContent = allDone && !pre ? 'FINAL' : pre ? 'PRE-ROUND' : any ? 'LIVE' : 'ON THE COURSE';
+  $('live').className = 'live' + (!pre && any && !allDone ? ' on' : '');
+  teeTick(false);
   $('meBtn').textContent = me ? me + ' · ' + num(c.bal[me] || START) : 'Who are you?';
   $('sBal').textContent = me ? num(c.bal[me]) : '—';
   $('sPlay').textContent = me ? num(c.open[me] || 0) : '—';
@@ -291,7 +294,8 @@ function render() {
     const st = S.settled[b.m];
     const g = st ? (payMap(S, b.m).pay[b.id] || 0) : estPay(S, b.m, b.s, 0, 0);
     const label = m.sides['abh'.indexOf(b.s)].name;
-    return `<div><time>${tm(b.t)}</time>${num(b.a)} tokens → ${num(b.sh)} ${esc(label)} @ ${ct(b.a / b.sh)} · ${esc(m.q)} · ${st ? (payMap(S, b.m).refund ? 'refunded' : (g > 0 ? '<span class="up">won ' + num(g) + '</span>' : '<span class="dn">lost</span>')) : 'open'}</div>`;
+    const ph = b.phase === 'live' ? 'Live' : 'Pre-round';
+    return `<div><time>${tm(b.t)}</time>${ph} · ${num(b.a)} tokens → ${num(b.sh)} ${esc(label)} @ ${ct(b.a / b.sh)} · ${esc(m.q)} · ${st ? (payMap(S, b.m).refund ? 'refunded' : (g > 0 ? '<span class="up">won ' + num(g) + '</span>' : '<span class="dn">lost</span>')) : 'open'}</div>`;
   }).join('') : '<div>No bets yet.</div>';
   const ev = [];
   S.bets.forEach(b => { const m = markets().find(x => x.id === b.m); if (m) ev.push({ t: b.t, x: `<b>${esc(b.p)}</b> bought ${esc(m.sides['abh'.indexOf(b.s)].name)} @ ${ct(b.a / b.sh)} (${num(b.a)} tokens)` }); });
@@ -387,9 +391,11 @@ function quote() {
   const k = 'abh'.indexOf(cur.s);
   const p = m.px[k];
   const a = parseFloat($('amt').value);
-  if (!(a > 0)) { $('bQuote').textContent = 'Price now ' + ct(p) + '. Winners split the pot by shares. Play tokens only.'; return; }
+  const phase = bettingPhase(Date.now(), !!S.settled[cur.id]);
+  const when = phase === 'pre' ? 'Pre-round. Locks at 10:00 AM Cabo.' : 'Live. Open until this match is closed out.';
+  if (!(a > 0)) { $('bQuote').textContent = when + ' Price now ' + ct(p) + '. Winners split the pot by shares.'; return; }
   const sh = a / p;
-  $('bQuote').textContent = num(sh) + ' shares @ ' + ct(p) + ' · est. payout ' + num(estPay(S, cur.id, cur.s, sh, a)) + ' tokens if this side wins. The pot can still change.';
+  $('bQuote').textContent = when + ' ' + num(sh) + ' shares @ ' + ct(p) + ' · est. payout ' + num(estPay(S, cur.id, cur.s, sh, a)) + ' tokens if this side wins. The pot can still change.';
 }
 function openBet(id, s) {
   if (!me) return openWho();
@@ -412,7 +418,7 @@ function qAmt(v) {
 async function placeBet() {
   const a = Math.round(parseFloat($('amt').value) * 100) / 100;
   if (!(a > 0)) return toast('Enter a token amount.');
-  const b = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), m: cur.id, s: cur.s, p: me, a, t: Date.now() };
+  const b = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), m: cur.id, s: cur.s, p: me, a, t: Date.now(), phase: bettingPhase(Date.now(), false) };
   $('bGo').disabled = true;
   const err = await mutate(d => {
     if (d.settled[b.m]) return 'That market just locked.';
@@ -549,8 +555,24 @@ async function connect() {
   }
   render();
 }
+function teeTick(rerender) {
+  const pre = Date.now() < TEE_MS;
+  const el = $('tee');
+  if (!el) return;
+  if (pre) {
+    const sec = Math.max(0, Math.floor((TEE_MS - Date.now()) / 1000));
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    el.textContent = 'Tue Dec 8 · 10:00 AM Cabo · locks in ' + (h ? h + 'h ' : '') + m + 'm ' + s + 's';
+  } else el.textContent = 'Tue Dec 8 · 10:00 AM Cabo · pre-round locked';
+  if (rerender && pre !== teeTick.pre) render();
+  teeTick.pre = pre;
+}
+teeTick.pre = Date.now() < TEE_MS;
 render();
 connect();
+setInterval(() => teeTick(true), 1000);
 setInterval(() => { if (shared && !document.hidden) connect(); }, 10000);
 </script>
 </body>

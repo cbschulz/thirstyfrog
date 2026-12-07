@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   HOLES, PLAYERS, TEAMS, SESSIONS, holeBy, strokesOn, frontStrokes, bestBall,
   matchState, statusText, matchPoints, sessionPoints, cupState, simMatch, priceBoard,
+  TEE_MS, bettingPhase,
   applyHole, emptyState, estPay, payMap, quoteBet, balances, noWin, pair, playerLabel,
 } from './model.js';
 
@@ -168,6 +169,14 @@ test('front 9 is Team DiLaura v Team Saarloos, and the points market pays the le
   const c = even.p['front-cup'];
   assert.ok(Math.abs(c[0] + c[1] + c[2] - 1) < 1e-9);
   assert.ok(c[0] > 0.25 && c[1] > 0.25 && c[2] > 0.05, c.join(','));
+});
+
+test('tee time is 10:00 AM Cabo on Dec 8, and pre-round flips to live then', () => {
+  assert.equal(new Date(TEE_MS).toISOString(), '2026-12-08T17:00:00.000Z');
+  assert.equal(bettingPhase(TEE_MS - 1, false), 'pre');
+  assert.equal(bettingPhase(TEE_MS, false), 'live');
+  assert.equal(bettingPhase(TEE_MS + 60000, false), 'live');
+  assert.equal(bettingPhase(TEE_MS - 1, true), 'locked');
 });
 
 test('pot is split by shares and a one-sided market refunds', () => {

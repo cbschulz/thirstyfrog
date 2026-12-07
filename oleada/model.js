@@ -2,7 +2,8 @@
 // whose holes already exist in HOLES. Matches, strokes, and markets are data.
 
 export const CARD = {
-  course: 'Oleada',
+  course: 'Oleada Golf Club',
+  place: 'Los Cabos, Mexico',
   tees: 'Gold',
   yards: 6780,
   par: 72,
@@ -10,7 +11,16 @@ export const CARD = {
   slope: 136,
 };
 
-// GolfCore (Nov 2026): Gold men 6,780 yards, par 72, 73.5/136.
+// 10:00 AM America/Mazatlan (Cabo). That zone is UTC-7 all year.
+export const TEE_MS = Date.parse('2026-12-08T10:00:00-07:00');
+export const TEE_LABEL = 'Tue Dec 8, 10:00 AM Cabo';
+
+export function bettingPhase(now, marketSettled) {
+  if (marketSettled) return 'locked';
+  return now < TEE_MS ? 'pre' : 'live';
+}
+
+// GolfCore, Oleada Golf Links, Cabo San Lucas: Gold men 6,780 yards, par 72, 73.5/136.
 // Front-nine par is the same on every published Oleada card (GolfCore and GolfPass).
 // Stroke index is GolfCore's published hole handicap. Their hole table shows that
 // index next to White yardages; a Gold-only index and Gold hole yardages were not listed.
