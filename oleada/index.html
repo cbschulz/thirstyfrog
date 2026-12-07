@@ -118,6 +118,7 @@ button:disabled{opacity:.45;cursor:default}
 <div class="toast" id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script type="module">
 import {
   PLAYERS, TEAMS, SESSIONS, holeBy, strokesOn, allMatches, pair, playerLabel, cupId,
@@ -126,8 +127,6 @@ import {
 } from './model.js';
 
 const DB = 'https://thirstyfrog-e2aed-default-rtdb.firebaseio.com';
-const STORE = DB + '/oleada.json';
-const KEY = 'tf_oleada_v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ct = p => Math.round(p * 100) + '¢';
@@ -136,17 +135,14 @@ const tm = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2
 let S = emptyState();
 let me = localStorage.getItem('tf_oleada_me') || '';
 let shared = false;
+let board = null;
 let tab = 'm';
 let cur = null;
 let curHole = null;
-let lastOk = 0;
-let fails = 0;
 
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('s'); setTimeout(() => e.classList.remove('s'), 2600); }
 function closeM(id) { $(id).classList.remove('s'); }
 function roster(id) { return TEAMS[id].players.map(playerLabel).join(', '); }
-
-try { const c = JSON.parse(localStorage.getItem(KEY) || 'null'); if (c) S = norm(c); } catch (e) {}
 
 function fair() { return priceBoard(S.scores); }
 function openPx() { return priceBoard({}); }
@@ -340,36 +336,22 @@ function openWho() {
 }
 
 async function mutate(fn) {
-  if (!shared) {
-    const d = norm(JSON.parse(JSON.stringify(S)));
-    const err = fn(d);
-    if (err) return err;
-    S = d;
-    localStorage.setItem(KEY, JSON.stringify(S));
-    render();
-    return null;
-  }
-  for (let k = 0; k < 4; k += 1) {
-    try {
-      const tok = await firebase.auth().currentUser.getIdToken();
-      const r = await fetch(STORE + '?auth=' + tok, { cache: 'no-store' });
-      if (!r.ok) throw r.status;
-      const d = norm(await r.json());
+  if (!board || !shared) return 'The shared board is not connected.';
+  let errMsg = '';
+  let result;
+  try {
+    result = await board.transaction(current => {
+      const d = norm(current);
       const err = fn(d);
-      if (err) { S = d; render(); return err; }
-      const w = await fetch(STORE + '?auth=' + tok, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
-      if (!w.ok) throw w.status;
-      S = d;
-      localStorage.setItem(KEY, JSON.stringify(S));
-      lastOk = Date.now();
-      $('sync').textContent = 'Live · synced ' + tm(lastOk);
-      render();
-      return null;
-    } catch (e) {
-      await new Promise(res => setTimeout(res, 300 * (k + 1)));
-    }
+      if (err) { errMsg = err; return; }
+      return d;
+    });
+  } catch (e) {
+    return 'Save failed. It did not go through.';
   }
-  return 'Save failed. It did not go through.';
+  if (errMsg) return errMsg;
+  if (!result || !result.committed) return 'Save failed. It did not go through.';
+  return null;
 }
 
 function clean(n) { return (n || '').replace(/[^A-Za-z0-9 .\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16); }
@@ -539,21 +521,22 @@ async function connect() {
       });
     }
     if (!firebase.auth().currentUser) await firebase.auth().signInAnonymously();
-    const tok = await firebase.auth().currentUser.getIdToken();
-    const r = await fetch(STORE + '?auth=' + tok, { cache: 'no-store' });
-    if (!r.ok) throw r.status;
-    const j = await r.json();
-    if (j) S = norm(j);
-    shared = true;
-    lastOk = Date.now();
-    $('sync').textContent = 'Live · synced ' + tm(lastOk);
-    fails = 0;
+    board = firebase.database().ref('oleada');
+    board.on('value', snap => {
+      S = snap.val() ? norm(snap.val()) : emptyState();
+      shared = true;
+      $('sync').textContent = 'Live';
+      render();
+    }, () => {
+      shared = false;
+      $('sync').textContent = 'On this phone. Scores and bets are not shared yet.';
+      render();
+    });
   } catch (e) {
     shared = false;
-    fails += 1;
     $('sync').textContent = 'On this phone. Scores and bets are not shared yet.';
+    render();
   }
-  render();
 }
 function teeTick(rerender) {
   const pre = Date.now() < TEE_MS;
@@ -573,7 +556,6 @@ teeTick.pre = Date.now() < TEE_MS;
 render();
 connect();
 setInterval(() => teeTick(true), 1000);
-setInterval(() => { if (shared && !document.hidden) connect(); }, 10000);
 </script>
 </body>
 </html>
