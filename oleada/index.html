@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Oleada front nine. Team DiLaura vs Team Saarloos. Play-token markets and live hole-by-hole scoring.">
+<title>Oleada · Front 9 · Torii</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#4D1979;--gd:#3a1260;--r:#9b3b47;--bg:#f4f2f7;--t:#1a1124;--m:#5f6368;--p:#4D1979}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t)}
+.wrap{max-width:760px;margin:auto;padding:0 14px}
+header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+.logo{font-weight:800;font-size:15px;color:var(--gd);white-space:nowrap}.logo span{color:var(--p)}
+.me{font-size:13px;border:1px solid #ddd;background:#fff;border-radius:20px;padding:6px 10px;font:inherit;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(135deg,#2a0d45,#4D1979);color:#fff;border-radius:20px;padding:24px 18px;margin:14px 0}
+.hero small{font-size:11px;font-weight:800;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:clamp(26px,7vw,40px);margin:6px 0 6px;line-height:1.05}.hero p{margin:0;font-size:15px;opacity:.92}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}.chips span{background:#ffffff26;padding:6px 10px;border-radius:20px;font-size:13px;max-width:100%}
+.chips b{font-weight:800}
+.stat{display:flex;gap:10px;margin-top:14px}.stat div{flex:1;background:#ffffff1f;border-radius:12px;padding:8px 10px;font-size:11px}.stat b{display:block;font-size:20px}
+h2{font-size:21px;margin:26px 0 4px}.sub{color:var(--m);margin:0 0 12px;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:15px;box-shadow:0 1px 3px #0001;margin-bottom:12px}
+.q{font-weight:700;font-size:15px;margin-bottom:4px}.cat{font-size:10px;font-weight:800;color:var(--p);text-transform:uppercase;letter-spacing:.06em}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.yes,.no{flex:1 1 30%;border:0;border-radius:10px;padding:10px 6px;font-weight:700;font-family:inherit;font-size:13px;cursor:pointer;line-height:1.15}
+.yes small,.no small{display:block;font-size:12px;font-weight:800;margin-top:2px}
+.meta{font-size:11px;color:var(--m);display:flex;justify-content:space-between;margin-top:8px;align-items:center;gap:8px}
+.done{background:#f3f4f6;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:10px;font-weight:600}
+.mine{font-size:12px;color:#374151;margin-top:6px}
+.lb div,.wire div{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #f0f0f0;font-size:14px;gap:8px}
+.lb div:first-child,.wire div:first-child{border-top:0}
+.wire div{display:block;font-size:13px;padding:7px 0}.wire time{color:var(--m);font-size:11px;margin-right:6px}
+.up{color:#16a34a;font-weight:700}.dn{color:#dc2626;font-weight:700}
+.disc{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:12px;font-size:12px;color:#7c2d12;margin:24px 0 8px}
+footer{text-align:center;font-size:11px;color:var(--m);padding:10px 0 40px}
+.sync{font-size:11px;color:var(--m);margin:0 0 8px}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.s{display:flex}.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px;max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 6px}.sheet p{margin:0 0 12px;color:var(--m);font-size:14px}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font:inherit;font-size:18px}
+.quick{display:flex;gap:6px;margin:8px 0 12px}.quick button{flex:1;padding:8px;border:1px solid #ddd;background:#fff;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.btn{width:100%;background:var(--t);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;font:inherit;font-size:16px;cursor:pointer}
+.ghost{background:none;color:var(--m);margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.3s;width:88%;max-width:420px;text-align:center;pointer-events:none;z-index:30}
+.toast.s{opacity:1}
+.model{display:inline-block;margin-top:12px;background:#fff;color:#4D1979;font-size:12px;font-weight:800;padding:5px 10px;border-radius:8px}
+.ol{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:14px;font-weight:600}.ol i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}.ol b{font-size:20px;color:var(--t)}.ol small{font-size:11px;color:var(--m);font-weight:700}.ol small.up{color:#16a34a}.ol small.dn{color:#dc2626}
+.ch{width:100%;height:90px;display:block;margin-top:6px;background:#faf9fc;border-radius:8px}.chl{display:flex;justify-content:space-between;font-size:10px;color:var(--m);margin-top:2px}
+.live{display:inline-block;background:#ffffff26;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:20px;margin-top:8px}.live.on{background:#dc2626}.live.on:before{content:'● '}
+.tabs{display:flex;gap:8px;margin:6px 0 4px}.tabs button{flex:1;padding:11px;border-radius:12px;border:1px solid #ddd;background:#fff;font:inherit;font-weight:800;cursor:pointer;color:#4D1979}.tabs button.on{background:#4D1979;color:#fff;border-color:#4D1979}
+.cup{display:flex;gap:10px;margin-top:8px}.cup div{flex:1;background:#faf9fc;border-radius:12px;padding:8px 10px}.cup b{display:block;font-size:28px;line-height:1.1}.cup span{font-size:12px;font-weight:700}
+.mline{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #f0f0f0;font-size:13px}.mline:first-of-type{border-top:0}
+.hr{padding:8px 0;border-top:1px solid #f0f0f0;font-size:13px;cursor:pointer}.hr .ln{color:var(--m);font-size:12px;margin-top:2px}
+.ms{font-size:13px;font-weight:800;color:var(--p);margin:0 0 6px}
+.tg{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--p);margin:10px 0 6px}
+.hrow{display:flex;align-items:center;gap:8px;margin:0 0 8px}.hrow b{flex:1;font-size:14px}.hrow b small{display:block;font-weight:600;color:var(--m);font-size:11px}
+.hrow input{width:64px;text-align:center;padding:8px}.hrow button{width:44px;height:44px;border-radius:12px;border:1px solid #ddd;background:#fff;font-size:22px;font-weight:800;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">Torii<span> · Oleada</span></div><button class="me" id="meBtn" type="button">Who are you?</button></div></header>
+<main class="wrap">
+<section class="hero">
+<small>OLEADA · GOLD TEES · 6,780 YARDS · FRONT 9</small>
+<span class="live" id="live">PRE-ROUND</span>
+<h1>Team DiLaura v Team Saarloos</h1>
+<p>2-man best ball, net. Two matches on the front nine. A win is 1 point, a halve is 0.5. Play tokens only.</p>
+<div class="model">Odds: net-score sim from the handicaps</div>
+<div class="chips" id="chips"></div>
+<div class="stat"><div><b id="sBal">100</b>Your tokens</div><div><b id="sPlay">0</b>In open bets</div><div><b id="sPot">0</b>Volume</div></div>
+</section>
+<p class="sync" id="sync">Connecting…</p>
+<div class="tabs" id="tabs"><button type="button" id="tbM" class="on">Markets</button><button type="button" id="tbS">Scores</button></div>
+<div id="tabM">
+<h2>Team DiLaura v Team Saarloos</h2>
+<p class="sub" id="strokeLine"></p>
+<div class="card" id="cup"></div>
+<h2>Markets</h2>
+<p class="sub">Price is the sim. A buy locks that price. Winners split the pot by shares. One-sided markets refund. A market locks when its result is closed out.</p>
+<div id="markets"></div>
+<h2>Leaderboard</h2>
+<p class="sub">Tokens on hand. Open stakes are still riding.</p>
+<div class="card lb" id="lb"></div>
+<h2>My bets</h2>
+<div class="card wire" id="mybets"></div>
+<h2>Wire</h2>
+<div class="card wire" id="wire"></div>
+</div>
+<div id="tabS" style="display:none">
+<h2>Score entry</h2>
+<p class="sub">Gross scores. Net, best ball, and the match status calculate themselves. A dot is a stroke.</p>
+<div id="scard"></div>
+<p class="sub">Front-nine par 4, 5, 4, 3, 4, 5, 4, 3, 4 is on every published Oleada card. Stroke index 5, 3, 11, 15, 17, 1, 13, 9, 7 is GolfCore’s hole handicap. Gold is 6,780 yards, par 72, rating 73.5 / 136. Gold hole yardages were not on that card. The index shown there sits next to the White yardages, so it is the course handicap, not a separate Gold-only index. Strokes fall on holes whose index is within the player’s full-round number.</p>
+</div>
+<div class="disc"><b>Play tokens only.</b> They have no cash value. Nothing on this page is a wager, and nobody is paid in money.</div>
+</main>
+<footer>Oleada front nine · Torii</footer>
+<div class="modal" id="whoM"><div class="sheet"><h3>Who’s playing?</h3><p>Your name on this phone. You start with 100 play tokens.</p>
+<input id="nm" maxlength="16" placeholder="Your name" autocomplete="off">
+<button class="btn" id="joinBtn" style="margin-top:10px" type="button">Join with 100 tokens</button>
+<div id="pick" style="margin-top:12px"></div></div></div>
+<div class="modal" id="betM"><div class="sheet"><h3 id="bQ"></h3><p id="bSide"></p>
+<input id="amt" type="number" inputmode="numeric" min="1" placeholder="Tokens">
+<div class="quick"><button type="button" data-q="5">5</button><button type="button" data-q="10">10</button><button type="button" data-q="25">25</button><button type="button" data-q="max">All in</button></div>
+<p id="bQuote" style="font-size:13px;color:#4D1979;font-weight:600;margin:0 0 10px"></p>
+<button class="btn" id="bGo" type="button">Place bet</button>
+<button class="btn ghost" id="bCancel" type="button">Cancel</button></div></div>
+<div class="modal" id="holeM"><div class="sheet"><h3 id="hQ"></h3><p id="hSub">Gross strokes. Leave a player blank if you don’t have his score yet.</p>
+<div id="hBody"></div>
+<button class="btn" id="hGo" type="button">Save hole</button>
+<button class="btn ghost" id="hPar" type="button">Fill every score with par</button>
+<button class="btn ghost" id="hClear" type="button">Clear this hole</button>
+<button class="btn ghost" id="hCancel" type="button">Cancel</button></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script type="module">
+import {
+  PLAYERS, TEAMS, SESSIONS, holeBy, strokesOn, allMatches, pair, playerLabel, cupId,
+  matchState, statusText, cupState, priceBoard, applyHole, emptyState, norm, estPay,
+  payMap, sidesOf, balances, START, frontStrokes
+} from './model.js';
+
+const DB = 'https://thirstyfrog-e2aed-default-rtdb.firebaseio.com';
+const STORE = DB + '/oleada.json';
+const KEY = 'tf_oleada_v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ct = p => Math.round(p * 100) + '¢';
+const num = n => (Math.round(n * 10) / 10).toString();
+const tm = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+let S = emptyState();
+let me = localStorage.getItem('tf_oleada_me') || '';
+let shared = false;
+let tab = 'm';
+let cur = null;
+let curHole = null;
+let lastOk = 0;
+let fails = 0;
+
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('s'); setTimeout(() => e.classList.remove('s'), 2600); }
+function closeM(id) { $(id).classList.remove('s'); }
+function roster(id) { return TEAMS[id].players.map(playerLabel).join(', '); }
+
+try { const c = JSON.parse(localStorage.getItem(KEY) || 'null'); if (c) S = norm(c); } catch (e) {}
+
+function fair() { return priceBoard(S.scores); }
+function openPx() { return priceBoard({}); }
+
+function chart(id, colors) {
+  const base = openPx().p[id];
+  const pts = [{ p: base }];
+  S.anchors.forEach(a => { if (a.p && a.p[id]) pts.push({ p: a.p[id], h: a.hole }); });
+  const W = 320, H = 96, P = 4, B = 12, n = pts.length;
+  const X = i => P + (n > 1 ? i * (W - 2 * P) / (n - 1) : (W - 2 * P) / 2);
+  const Y = v => P + (1 - Math.max(0, Math.min(1, v))) * (H - B - 2 * P);
+  let g = `<line x1="0" x2="${W}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="#e5e7eb" stroke-dasharray="3 3"/>`;
+  pts.forEach((p, i) => {
+    if (!p.h) return;
+    const x = X(i).toFixed(1);
+    g += `<line x1="${x}" x2="${x}" y1="${P}" y2="${H - B}" stroke="#d8cfe6"/><text x="${x}" y="${H - 2}" font-size="8" text-anchor="middle" fill="#4D1979" font-weight="700">${p.h}</text>`;
+  });
+  const last = pts[pts.length - 1].p;
+  const close = Math.abs(last[0] - last[1]) < 0.02;
+  colors.forEach((col, k) => {
+    const xs = pts.map((p, i) => `${X(i).toFixed(1)},${Y(p.p[k]).toFixed(1)}`);
+    const flat = n === 1 ? `${P},${Y(pts[0].p[k])} ${W - P},${Y(pts[0].p[k])}` : xs.join(' ');
+    const dash = k === 2 || (k === 1 && close) ? ' stroke-dasharray="5 3"' : '';
+    g += `<polyline fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"${dash} points="${flat}"/>`;
+    const end = (n === 1 ? [`${W - P}`, Y(pts[0].p[k])] : xs[xs.length - 1].split(','));
+    g += `<circle cx="${end[0]}" cy="${end[1]}" r="${k === 1 && close ? 4.5 : 3}" fill="${k === 1 && close ? '#fff' : col}" stroke="${col}" stroke-width="${k === 1 && close ? 2 : 0}"/>`;
+  });
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="price history">${g}</svg><div class="chl"><span>Open</span><span>${Math.max(0, pts.length - 1)} score updates</span></div>`;
+}
+
+function markets() {
+  const now = fair();
+  const op = openPx();
+  const list = [];
+  for (const { session, match } of allMatches()) {
+    const st = matchState(match, session, S.scores);
+    list.push({
+      id: match.id,
+      cat: match.name + ' · 2-man best ball',
+      q: pair(match.a) + ' v ' + pair(match.b),
+      note: statusText(match, st),
+      colors: match.colors,
+      px: now.p[match.id],
+      op: op.p[match.id],
+      sides: [
+        { s: 'a', name: pair(match.a), sub: TEAMS[session.teamA].name },
+        { s: 'b', name: pair(match.b), sub: TEAMS[session.teamB].name },
+        { s: 'h', name: 'Halve', sub: 'All square' },
+      ],
+    });
+  }
+  for (const session of SESSIONS) {
+    const cup = cupState(session, S.scores);
+    const id = cupId(session);
+    list.push({
+      id,
+      cat: 'Front 9 points',
+      q: session.cup,
+      note: cupNote(session, cup),
+      colors: [TEAMS[session.teamA].color, TEAMS[session.teamB].color, '#6b7280'],
+      px: now.p[id],
+      op: op.p[id],
+      sides: [
+        { s: 'a', name: TEAMS[session.teamA].name, sub: num(cup.a) + ' pt' },
+        { s: 'b', name: TEAMS[session.teamB].name, sub: num(cup.b) + ' pt' },
+        { s: 'h', name: 'Halve', sub: 'Points tied' },
+      ],
+    });
+  }
+  return list;
+}
+
+function cupNote(session, cup) {
+  if (cup.closed && cup.winner === 'h') return 'Halved ' + num(cup.a) + '–' + num(cup.b);
+  if (cup.closed) return TEAMS[cup.winner === 'a' ? session.teamA : session.teamB].name + ' ' + num(Math.max(cup.a, cup.b)) + '–' + num(Math.min(cup.a, cup.b));
+  const left = cup.open === 1 ? '1 match still out' : cup.open + ' matches still out';
+  return 'Awarded ' + num(cup.a) + '–' + num(cup.b) + ' · ' + left;
+}
+
+function cupCard() {
+  const session = SESSIONS[0];
+  const cup = cupState(session, S.scores);
+  const rows = cup.rows.map(r => {
+    const pts = r.pts ? num(r.pts.a) + '–' + num(r.pts.b) : '–';
+    return `<div class="mline"><span>${esc(pair(r.match.a))} v ${esc(pair(r.match.b))}</span><b>${esc(statusText(r.match, r.st))}</b></div><div class="mline"><span>${esc(TEAMS[session.teamA].name)} · ${esc(TEAMS[session.teamB].name)}</span><span>${pts}</span></div>`;
+  }).join('');
+  return `<div class="cat">Front 9 points</div><div class="q">${esc(session.cup)}</div>
+  <div class="cup"><div><b style="color:${TEAMS.dilaura.color}">${num(cup.a)}</b><span>${esc(TEAMS.dilaura.name)}</span></div><div><b style="color:${TEAMS.saarloos.color}">${num(cup.b)}</b><span>${esc(TEAMS.saarloos.name)}</span></div></div>
+  ${rows}`;
+}
+
+function sideBtn(m, side, k) {
+  const lock = !!S.settled[m.id];
+  const bg = k === 2 ? '#f3f4f6' : k === 0 ? '#dcfce7' : '#dbeafe';
+  const fg = k === 2 ? '#374151' : k === 0 ? '#166534' : '#1d4ed8';
+  return `<button class="${k === 0 ? 'yes' : 'no'}" type="button" style="background:${bg};color:${fg}" ${lock ? 'disabled' : `data-act="bet" data-id="${m.id}" data-side="${side.s}"`}><span>${esc(side.name)}</span><small>${ct(m.px[k])}</small></button>`;
+}
+
+function render() {
+  const c = balances(S);
+  const any = SESSIONS.some(session => session.matches.some(m => matchState(m, session, S.scores).thru > 0));
+  const allDone = SESSIONS.every(session => cupState(session, S.scores).closed);
+  $('live').textContent = allDone ? 'FINAL' : any ? 'LIVE' : 'PRE-ROUND';
+  $('live').className = 'live' + (any && !allDone ? ' on' : '');
+  $('meBtn').textContent = me ? me + ' · ' + num(c.bal[me] || START) : 'Who are you?';
+  $('sBal').textContent = me ? num(c.bal[me]) : '—';
+  $('sPlay').textContent = me ? num(c.open[me] || 0) : '—';
+  $('sPot').textContent = num(S.bets.reduce((s, b) => s + b.a, 0));
+  $('chips').innerHTML = `<span><b>Team DiLaura</b> · ${esc(roster('dilaura'))}</span><span><b>Team Saarloos</b> · ${esc(roster('saarloos'))}</span>`;
+  $('strokeLine').textContent = 'Front 9 points. 1 for a match win, 0.5 for a halve. Strokes: ' + Object.keys(PLAYERS).map(id => playerLabel(id) + ' ' + PLAYERS[id].strokes + ' (' + frontStrokes(id, SESSIONS[0].holes).length + ' on the front)').join(', ') + '.';
+  $('cup').innerHTML = cupCard();
+  $('tabM').style.display = tab === 'm' ? 'block' : 'none';
+  $('tabS').style.display = tab === 's' ? 'block' : 'none';
+  $('tbM').className = tab === 'm' ? 'on' : '';
+  $('tbS').className = tab === 's' ? 'on' : '';
+  $('markets').innerHTML = markets().map(m => {
+    const st = S.settled[m.id];
+    const bs = S.bets.filter(b => b.m === m.id);
+    const pay = st ? payMap(S, m.id) : null;
+    const mine = me ? bs.filter(b => b.p === me) : [];
+    let h = `<div class="card"><div class="cat">${esc(m.cat)}</div><div class="q">${esc(m.q)}</div><div class="ms">${esc(m.note)}</div>`;
+    h += m.sides.map((side, k) => {
+      const d = Math.round(m.px[k] * 100) - Math.round(m.op[k] * 100);
+      return `<div class="ol"><span><i style="background:${m.colors[k]}"></i>${esc(side.name)} <small>${esc(side.sub)}</small></span><span><b>${ct(m.px[k])}</b> <small class="${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '–'}¢</small></span></div>`;
+    }).join('');
+    h += chart(m.id, m.colors);
+    if (st && pay.refund) h += `<div class="done">No bet: ${esc(pay.why)}. Stakes refunded. Result: ${esc(m.sides['abh'.indexOf(st.w)].name)}.</div>`;
+    else if (st) h += `<div class="done">Locked. ${esc(m.sides['abh'.indexOf(st.w)].name)}.</div>`;
+    else {
+      h += `<div class="row">${m.sides.map((side, k) => sideBtn(m, side, k)).join('')}</div>`;
+      if (sidesOf(S, m.id).size === 1) h += `<div class="mine">One-sided so far. If it stays that way, this is a no bet.</div>`;
+    }
+    if (mine.length) h += `<div class="mine">Yours: ${mine.map(b => num(b.sh) + ' ' + esc(m.sides['abh'.indexOf(b.s)].name) + ' @ ' + ct(b.a / b.sh)).join(', ')}</div>`;
+    h += `<div class="meta"><span>${bs.length} bets · ${num(bs.reduce((s, b) => s + b.a, 0))} tokens</span></div></div>`;
+    return h;
+  }).join('');
+  const names = c.names;
+  $('lb').innerHTML = names.length ? names.slice().sort((a, b) => (c.bal[b] + (c.open[b] || 0)) - (c.bal[a] + (c.open[a] || 0))).map(n => `<div><span><b>${esc(n)}</b></span><span>${num(c.bal[n])} <small style="color:#6b7280">${c.open[n] ? '· ' + num(c.open[n]) + ' open' : ''}</small></span></div>`).join('') : '<div>No one yet.</div>';
+  const mb = me ? S.bets.filter(b => b.p === me) : [];
+  $('mybets').innerHTML = !me ? '<div>Pick who you are to bet.</div>' : mb.length ? mb.slice().reverse().map(b => {
+    const m = markets().find(x => x.id === b.m);
+    if (!m) return '';
+    const st = S.settled[b.m];
+    const g = st ? (payMap(S, b.m).pay[b.id] || 0) : estPay(S, b.m, b.s, 0, 0);
+    const label = m.sides['abh'.indexOf(b.s)].name;
+    return `<div><time>${tm(b.t)}</time>${num(b.a)} tokens → ${num(b.sh)} ${esc(label)} @ ${ct(b.a / b.sh)} · ${esc(m.q)} · ${st ? (payMap(S, b.m).refund ? 'refunded' : (g > 0 ? '<span class="up">won ' + num(g) + '</span>' : '<span class="dn">lost</span>')) : 'open'}</div>`;
+  }).join('') : '<div>No bets yet.</div>';
+  const ev = [];
+  S.bets.forEach(b => { const m = markets().find(x => x.id === b.m); if (m) ev.push({ t: b.t, x: `<b>${esc(b.p)}</b> bought ${esc(m.sides['abh'.indexOf(b.s)].name)} @ ${ct(b.a / b.sh)} (${num(b.a)} tokens)` }); });
+  S.anchors.forEach(a => ev.push({ t: a.t, x: `Hole ${a.hole} saved. Prices updated.` }));
+  Object.keys(S.settled).forEach(id => { const s = S.settled[id]; const m = markets().find(x => x.id === id); if (m && s.t) ev.push({ t: s.t, x: `${esc(m.q)} locked: <b>${esc(m.sides['abh'.indexOf(s.w)].name)}</b>` }); });
+  ev.sort((a, b) => b.t - a.t);
+  $('wire').innerHTML = ev.length ? ev.slice(0, 40).map(e => `<div><time>${tm(e.t)}</time>${e.x}</div>`).join('') : '<div>No scores or bets yet.</div>';
+  $('scard').innerHTML = scoreHtml();
+}
+
+function scoreHtml() {
+  return SESSIONS.map(session => session.matches.map(m => {
+    const st = matchState(m, session, S.scores);
+    let h = `<div class="card"><div class="cat">${esc(m.name)} · ${esc(TEAMS[session.teamA].name)} v ${esc(TEAMS[session.teamB].name)}</div><div class="ms">${esc(statusText(m, st))}</div>`;
+    session.holes.forEach(n => {
+      const hole = holeBy(n);
+      const line = ids => ids.map(id => {
+        const g = S.scores[id] && S.scores[id][n];
+        const dot = strokesOn(id, hole) ? '•' : '';
+        if (!g) return esc(PLAYERS[id].aka || PLAYERS[id].name) + ' ·';
+        const net = g - strokesOn(id, hole);
+        return esc(PLAYERS[id].aka || PLAYERS[id].name) + ' ' + g + dot + ' <small>(' + net + ')</small>';
+      }).join(' · ');
+      const ba = m.a.concat(m.b).every(id => S.scores[id] && S.scores[id][n]) ? (() => {
+        const na = Math.min(...m.a.map(id => S.scores[id][n] - strokesOn(id, hole)));
+        const nb = Math.min(...m.b.map(id => S.scores[id][n] - strokesOn(id, hole)));
+        return ' → ' + na + ' / ' + nb;
+      })() : '';
+      h += `<div class="hr" data-act="hole" data-n="${n}"><b>${n}</b> par ${hole.par} · SI ${hole.si}<div class="ln">${line(m.a)}</div><div class="ln">${line(m.b)}${ba}</div></div>`;
+    });
+    h += `<button class="btn" type="button" data-act="next" data-match="${m.id}" style="margin-top:8px">Enter next hole</button></div>`;
+    return h;
+  }).join('')).join('');
+}
+
+function setTab(t) { tab = t; render(); }
+
+function openWho() {
+  const names = balances(S).names;
+  $('pick').innerHTML = names.map(n => `<button class="btn ghost" type="button" data-act="me" data-name="${esc(n)}" style="border:1px solid #ddd;margin-top:6px">${esc(n)}</button>`).join('');
+  $('whoM').classList.add('s');
+}
+
+async function mutate(fn) {
+  if (!shared) {
+    const d = norm(JSON.parse(JSON.stringify(S)));
+    const err = fn(d);
+    if (err) return err;
+    S = d;
+    localStorage.setItem(KEY, JSON.stringify(S));
+    render();
+    return null;
+  }
+  for (let k = 0; k < 4; k += 1) {
+    try {
+      const tok = await firebase.auth().currentUser.getIdToken();
+      const r = await fetch(STORE + '?auth=' + tok, { cache: 'no-store' });
+      if (!r.ok) throw r.status;
+      const d = norm(await r.json());
+      const err = fn(d);
+      if (err) { S = d; render(); return err; }
+      const w = await fetch(STORE + '?auth=' + tok, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+      if (!w.ok) throw w.status;
+      S = d;
+      localStorage.setItem(KEY, JSON.stringify(S));
+      lastOk = Date.now();
+      $('sync').textContent = 'Live · synced ' + tm(lastOk);
+      render();
+      return null;
+    } catch (e) {
+      await new Promise(res => setTimeout(res, 300 * (k + 1)));
+    }
+  }
+  return 'Save failed. It did not go through.';
+}
+
+function clean(n) { return (n || '').replace(/[^A-Za-z0-9 .\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16); }
+
+async function join() {
+  const n = clean($('nm').value);
+  if (!n) return toast('Type your name.');
+  const ex = balances(S).names.find(x => x.toLowerCase() === n.toLowerCase());
+  if (ex) return setMe(ex);
+  const err = await mutate(d => { d.players[n] = Date.now(); });
+  if (err) return toast(err);
+  setMe(n);
+}
+function setMe(n) { me = n; localStorage.setItem('tf_oleada_me', n); closeM('whoM'); render(); toast('Welcome, ' + n + '. You have 100 play tokens.'); }
+
+function quote() {
+  if (!cur) return;
+  const m = markets().find(x => x.id === cur.id);
+  const k = 'abh'.indexOf(cur.s);
+  const p = m.px[k];
+  const a = parseFloat($('amt').value);
+  if (!(a > 0)) { $('bQuote').textContent = 'Price now ' + ct(p) + '. Winners split the pot by shares. Play tokens only.'; return; }
+  const sh = a / p;
+  $('bQuote').textContent = num(sh) + ' shares @ ' + ct(p) + ' · est. payout ' + num(estPay(S, cur.id, cur.s, sh, a)) + ' tokens if this side wins. The pot can still change.';
+}
+function openBet(id, s) {
+  if (!me) return openWho();
+  if (S.settled[id]) return toast('That market is locked.');
+  const m = markets().find(x => x.id === id);
+  const k = 'abh'.indexOf(s);
+  if (!(m.px[k] > 0) || m.px[k] >= 1) return toast('That side is not a live price.');
+  cur = { id, s };
+  $('bQ').textContent = m.q;
+  $('bSide').textContent = 'Buying ' + m.sides[k].name + ' · ' + num(balances(S).bal[me] || 0) + ' tokens';
+  $('amt').value = '';
+  quote();
+  $('betM').classList.add('s');
+  setTimeout(() => $('amt').focus(), 40);
+}
+function qAmt(v) {
+  $('amt').value = v === 'max' ? Math.floor((balances(S).bal[me] || 0) * 100) / 100 : v;
+  quote();
+}
+async function placeBet() {
+  const a = Math.round(parseFloat($('amt').value) * 100) / 100;
+  if (!(a > 0)) return toast('Enter a token amount.');
+  const b = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), m: cur.id, s: cur.s, p: me, a, t: Date.now() };
+  $('bGo').disabled = true;
+  const err = await mutate(d => {
+    if (d.settled[b.m]) return 'That market just locked.';
+    const px = priceBoard(d.scores).p[b.m];
+    const k = 'abh'.indexOf(b.s);
+    const price = px[k];
+    if (!(price > 0) || price >= 1) return 'That side is not a live price.';
+    let bal = START;
+    d.bets.forEach(x => {
+      if (x.p !== me) return;
+      bal -= x.a;
+      if (d.settled[x.m]) bal += payMap(d, x.m).pay[x.id] || 0;
+    });
+    if (a > bal + 0.001) return 'Not enough tokens. You have ' + num(bal) + '.';
+    b.sh = Math.round((a / price) * 10000) / 10000;
+    b.px = px.map(x => Math.round(x * 10000) / 10000);
+    d.bets.push(b);
+  });
+  $('bGo').disabled = false;
+  if (err) return toast(err);
+  closeM('betM');
+  toast('Placed. ' + num(b.sh) + ' shares @ ' + ct(b.a / b.sh) + '.');
+}
+
+function nextHole(matchId) {
+  const session = SESSIONS.find(s => s.matches.some(m => m.id === matchId));
+  const match = session.matches.find(m => m.id === matchId);
+  for (const n of session.holes) {
+    if (match.a.concat(match.b).some(id => !(S.scores[id] && S.scores[id][n]))) return openHole(n);
+  }
+  openHole(session.holes[0]);
+}
+function openHole(n) {
+  curHole = n;
+  const hole = holeBy(n);
+  $('hQ').textContent = 'Hole ' + n + ' · par ' + hole.par + ' · SI ' + hole.si;
+  let h = '';
+  SESSIONS.forEach(session => {
+    session.matches.forEach(m => {
+      h += `<div class="tg">${esc(m.name)} · ${esc(pair(m.a))} v ${esc(pair(m.b))}</div>`;
+      m.a.concat(m.b).forEach(id => {
+        const got = strokesOn(id, hole);
+        const v = S.scores[id] && S.scores[id][n];
+        h += `<div class="hrow"><b>${esc(playerLabel(id))}<small>${PLAYERS[id].strokes} strokes${got ? ' · stroke on this hole' : ''}</small></b><button type="button" data-act="bump" data-id="${id}" data-d="-1">−</button><input id="g-${id}" inputmode="numeric" placeholder="${hole.par}" value="${v || ''}"><button type="button" data-act="bump" data-id="${id}" data-d="1">+</button></div>`;
+      });
+    });
+  });
+  $('hBody').innerHTML = h;
+  $('holeM').classList.add('s');
+}
+function bump(id, d) {
+  const hole = holeBy(curHole);
+  const el = $('g-' + id);
+  const curV = parseInt(el.value, 10);
+  const base = curV > 0 ? curV : hole.par;
+  el.value = Math.max(1, Math.min(15, base + d));
+}
+function grosses(clear) {
+  const g = {};
+  Object.keys(PLAYERS).forEach(id => {
+    const el = $('g-' + id);
+    if (!el) return;
+    if (clear) { g[id] = 0; return; }
+    const raw = el.value.trim();
+    g[id] = raw === '' ? 0 : parseInt(raw, 10);
+  });
+  return g;
+}
+async function saveHole(clear) {
+  const g = grosses(clear);
+  if (!clear && Object.values(g).some(v => v !== 0 && !(v >= 1 && v <= 15))) return toast('Scores are 1 to 15.');
+  $('hGo').disabled = true;
+  const err = await mutate(d => {
+    const next = applyHole(d, curHole, g, Date.now());
+    d.scores = next.scores;
+    d.anchors = next.anchors;
+    d.settled = next.settled;
+  });
+  $('hGo').disabled = false;
+  if (err) return toast(err);
+  closeM('holeM');
+  const bits = SESSIONS[0].matches.map(m => m.name + ': ' + statusText(m, matchState(m, SESSIONS[0], S.scores)));
+  toast('Hole ' + curHole + ' saved. ' + bits.join(' · '));
+}
+
+$('meBtn').onclick = openWho;
+$('joinBtn').onclick = join;
+$('amt').oninput = quote;
+$('bGo').onclick = placeBet;
+$('bCancel').onclick = () => closeM('betM');
+$('hGo').onclick = () => saveHole(false);
+$('hClear').onclick = () => saveHole(true);
+$('hCancel').onclick = () => closeM('holeM');
+$('hPar').onclick = () => { const hole = holeBy(curHole); Object.keys(PLAYERS).forEach(id => { const el = $('g-' + id); if (el) el.value = hole.par; }); };
+$('tbM').onclick = () => setTab('m');
+$('tbS').onclick = () => setTab('s');
+document.querySelector('#betM .quick').onclick = e => { const b = e.target.closest('[data-q]'); if (b) qAmt(b.dataset.q === 'max' ? 'max' : Number(b.dataset.q)); };
+document.body.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'bet') openBet(b.dataset.id, b.dataset.side);
+  if (act === 'hole') openHole(Number(b.dataset.n));
+  if (act === 'next') nextHole(b.dataset.match);
+  if (act === 'me') setMe(b.dataset.name);
+  if (act === 'bump') bump(b.dataset.id, Number(b.dataset.d));
+});
+
+async function connect() {
+  try {
+    if (!firebase.apps.length) {
+      firebase.initializeApp({
+        apiKey: 'AIzaSyALDF-z2uZONruRz2EXbJAfWKHnW4FS5qA',
+        authDomain: 'thirstyfrog-e2aed.firebaseapp.com',
+        databaseURL: DB,
+        projectId: 'thirstyfrog-e2aed',
+        appId: '1:656084503103:web:aca5e6473fd2b920ec868a',
+      });
+    }
+    if (!firebase.auth().currentUser) await firebase.auth().signInAnonymously();
+    const tok = await firebase.auth().currentUser.getIdToken();
+    const r = await fetch(STORE + '?auth=' + tok, { cache: 'no-store' });
+    if (!r.ok) throw r.status;
+    const j = await r.json();
+    if (j) S = norm(j);
+    shared = true;
+    lastOk = Date.now();
+    $('sync').textContent = 'Live · synced ' + tm(lastOk);
+    fails = 0;
+  } catch (e) {
+    shared = false;
+    fails += 1;
+    $('sync').textContent = 'On this phone. Scores and bets are not shared yet.';
+  }
+  render();
+}
+render();
+connect();
+setInterval(() => { if (shared && !document.hidden) connect(); }, 10000);
+</script>
+</body>
+</html>
