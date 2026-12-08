@@ -59,11 +59,25 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font:inhe
 .hrow{display:flex;align-items:center;gap:8px;margin:0 0 8px}.hrow b{flex:1;font-size:14px}.hrow b small{display:block;font-weight:600;color:var(--m);font-size:11px}
 .hrow input{width:64px;text-align:center;padding:8px}.hrow button{width:44px;height:44px;border-radius:12px;border:1px solid #ddd;background:#fff;font-size:22px;font-weight:800;cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
+.gate{max-width:760px;margin:18px auto 0;padding:0 14px}
+.gate h2{margin:6px 0 4px}
+.gate .btn{margin-top:12px}
+.gate .err{color:#9b3b47;font-size:13px;font-weight:700;min-height:18px;margin:8px 0 0}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="logo">Torii<span> · Oleada</span></div><button class="me" id="meBtn" type="button">Who are you?</button></div></header>
-<main class="wrap">
+<header><div class="wrap"><div class="logo">Torii<span> · Oleada</span></div><span class="me" id="meBtn" hidden></span></div></header>
+<div class="gate" id="gate">
+<div class="card">
+<div class="cat">Oleada · Los Cabos</div>
+<h2>Your name</h2>
+<p class="sub">Enter your name once on this phone. This phone keeps its own account. You start with 100 play tokens.</p>
+<input id="nm" maxlength="30" placeholder="Your name" autocomplete="name">
+<button class="btn" id="joinBtn" type="button">Enter</button>
+<p class="err" id="gateErr"></p>
+</div>
+</div>
+<main class="wrap" id="app" hidden>
 <section class="hero">
 <small>OLEADA GOLF CLUB · LOS CABOS · GOLD TEES · 6,780 YARDS</small>
 <div class="pills"><span class="live" id="live">PRE-ROUND</span><span class="live" id="tee">Tue Dec 8 · 10:00 AM Cabo</span></div>
@@ -99,10 +113,6 @@ button:disabled{opacity:.45;cursor:default}
 <div class="disc"><b>Play tokens only.</b> They have no cash value. Nothing on this page is a wager, and nobody is paid in money.</div>
 </main>
 <footer>Oleada front nine · Torii</footer>
-<div class="modal" id="whoM"><div class="sheet"><h3>Who’s playing?</h3><p>Your name on this phone. You start with 100 play tokens.</p>
-<input id="nm" maxlength="16" placeholder="Your name" autocomplete="off">
-<button class="btn" id="joinBtn" style="margin-top:10px" type="button">Join with 100 tokens</button>
-<div id="pick" style="margin-top:12px"></div></div></div>
 <div class="modal" id="betM"><div class="sheet"><h3 id="bQ"></h3><p id="bSide"></p>
 <input id="amt" type="number" inputmode="numeric" min="1" placeholder="Tokens">
 <div class="quick"><button type="button" data-q="5">5</button><button type="button" data-q="10">10</button><button type="button" data-q="25">25</button><button type="button" data-q="max">All in</button></div>
@@ -249,7 +259,7 @@ function render() {
   $('live').textContent = allDone && !pre ? 'FINAL' : pre ? 'PRE-ROUND' : any ? 'LIVE' : 'ON THE COURSE';
   $('live').className = 'live' + (!pre && any && !allDone ? ' on' : '');
   teeTick(false);
-  $('meBtn').textContent = me ? me + ' · ' + num(c.bal[me] || START) : 'Who are you?';
+  $('meBtn').textContent = me ? me + ' · ' + num(c.bal[me] || START) : '';
   $('sBal').textContent = me ? num(c.bal[me]) : '—';
   $('sPlay').textContent = me ? num(c.open[me] || 0) : '—';
   $('sPot').textContent = num(S.bets.reduce((s, b) => s + b.a, 0));
@@ -329,10 +339,15 @@ function scoreHtml() {
 
 function setTab(t) { tab = t; render(); }
 
-function openWho() {
-  const names = balances(S).names;
-  $('pick').innerHTML = names.map(n => `<button class="btn ghost" type="button" data-act="me" data-name="${esc(n)}" style="border:1px solid #ddd;margin-top:6px">${esc(n)}</button>`).join('');
-  $('whoM').classList.add('s');
+function showGate() {
+  $('gate').hidden = false;
+  $('app').hidden = true;
+  $('meBtn').hidden = true;
+}
+function showApp() {
+  $('gate').hidden = true;
+  $('app').hidden = false;
+  $('meBtn').hidden = false;
 }
 
 async function mutate(fn) {
@@ -354,18 +369,59 @@ async function mutate(fn) {
   return null;
 }
 
-function clean(n) { return (n || '').replace(/[^A-Za-z0-9 .\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16); }
+function clean(n) { return (n || '').replace(/[^A-Za-z0-9 .\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30); }
+
+function splitName(name) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return { first: (parts[0] || 'Member').slice(0, 30), last: (parts.slice(1).join(' ') || ' ').slice(0, 30) };
+}
+
+function initApp() {
+  if (!firebase.apps.length) {
+    firebase.initializeApp({
+      apiKey: 'AIzaSyALDF-z2uZONruRz2EXbJAfWKHnW4FS5qA',
+      authDomain: 'thirstyfrog-e2aed.firebaseapp.com',
+      databaseURL: DB,
+      projectId: 'thirstyfrog-e2aed',
+      appId: '1:656084503103:web:aca5e6473fd2b920ec868a',
+    });
+  }
+}
+
+async function ensureAccount(name) {
+  initApp();
+  const auth = firebase.auth();
+  await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+  if (!auth.currentUser) await auth.signInAnonymously();
+  const user = auth.currentUser;
+  if (user.displayName !== name) await user.updateProfile({ displayName: name });
+  try {
+    const ref = firebase.database().ref('users/' + user.uid);
+    const cur = await ref.once('value');
+    if (!(cur.exists() && cur.val() && cur.val().first)) {
+      const p = splitName(name);
+      await ref.set({ first: p.first, last: p.last, email: '', createdAt: Date.now() });
+    }
+  } catch (e) {}
+  return user;
+}
 
 async function join() {
   const n = clean($('nm').value);
-  if (!n) return toast('Type your name.');
-  const ex = balances(S).names.find(x => x.toLowerCase() === n.toLowerCase());
-  if (ex) return setMe(ex);
-  const err = await mutate(d => { d.players[n] = Date.now(); });
-  if (err) return toast(err);
-  setMe(n);
+  const errEl = $('gateErr');
+  if (!n) { errEl.textContent = 'Enter your name.'; return; }
+  $('joinBtn').disabled = true;
+  try {
+    await ensureAccount(n);
+    me = n;
+    localStorage.setItem('tf_oleada_me', n);
+    showApp();
+    connect();
+  } catch (e) {
+    errEl.textContent = 'Could not start a session on this phone. Try again.';
+    $('joinBtn').disabled = false;
+  }
 }
-function setMe(n) { me = n; localStorage.setItem('tf_oleada_me', n); closeM('whoM'); render(); toast('Welcome, ' + n + '. You have 100 play tokens.'); }
 
 function quote() {
   if (!cur) return;
@@ -380,7 +436,7 @@ function quote() {
   $('bQuote').textContent = when + ' ' + num(sh) + ' shares @ ' + ct(p) + ' · est. payout ' + num(estPay(S, cur.id, cur.s, sh, a)) + ' tokens if this side wins. The pot can still change.';
 }
 function openBet(id, s) {
-  if (!me) return openWho();
+  if (!me) return showGate();
   if (S.settled[id]) return toast('That market is locked.');
   const m = markets().find(x => x.id === id);
   const k = 'abh'.indexOf(s);
@@ -486,8 +542,8 @@ async function saveHole(clear) {
   toast('Hole ' + curHole + ' saved. ' + bits.join(' · '));
 }
 
-$('meBtn').onclick = openWho;
 $('joinBtn').onclick = join;
+$('nm').addEventListener('keydown', ev => { if (ev.key === 'Enter') join(); });
 $('amt').oninput = quote;
 $('bGo').onclick = placeBet;
 $('bCancel').onclick = () => closeM('betM');
@@ -505,21 +561,12 @@ document.body.addEventListener('click', e => {
   if (act === 'bet') openBet(b.dataset.id, b.dataset.side);
   if (act === 'hole') openHole(Number(b.dataset.n));
   if (act === 'next') nextHole(b.dataset.match);
-  if (act === 'me') setMe(b.dataset.name);
   if (act === 'bump') bump(b.dataset.id, Number(b.dataset.d));
 });
 
 async function connect() {
   try {
-    if (!firebase.apps.length) {
-      firebase.initializeApp({
-        apiKey: 'AIzaSyALDF-z2uZONruRz2EXbJAfWKHnW4FS5qA',
-        authDomain: 'thirstyfrog-e2aed.firebaseapp.com',
-        databaseURL: DB,
-        projectId: 'thirstyfrog-e2aed',
-        appId: '1:656084503103:web:aca5e6473fd2b920ec868a',
-      });
-    }
+    initApp();
     if (!firebase.auth().currentUser) await firebase.auth().signInAnonymously();
     board = firebase.database().ref('oleada');
     board.on('value', snap => {
@@ -527,6 +574,10 @@ async function connect() {
       shared = true;
       $('sync').textContent = 'Live';
       render();
+      if (me && !S.players[me] && !connect.joined) {
+        connect.joined = true;
+        mutate(d => { if (!d.players[me]) d.players[me] = Date.now(); }).then(err => { if (err) connect.joined = false; });
+      }
     }, () => {
       shared = false;
       $('sync').textContent = 'On this phone. Scores and bets are not shared yet.';
@@ -553,9 +604,10 @@ function teeTick(rerender) {
   teeTick.pre = pre;
 }
 teeTick.pre = Date.now() < TEE_MS;
-render();
-connect();
-setInterval(() => teeTick(true), 1000);
+connect.joined = false;
+if (me) { showApp(); connect(); }
+else showGate();
+setInterval(() => { if (!$('app').hidden) teeTick(true); }, 1000);
 </script>
 </body>
 </html>
