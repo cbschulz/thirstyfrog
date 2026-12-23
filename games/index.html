@@ -40,6 +40,32 @@ h1{margin:6px 0 6px;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-s
 footer{margin-top:24px;text-align:center;font-size:13px;color:#cdbfe0}
 @media (max-width:370px){.badge{grid-template-columns:86px 1fr auto;gap:10px;padding:12px}.art{width:86px;height:86px}.txt h2{font-size:21px}.go{width:32px;height:32px;font-size:19px}}
 @media (min-width:760px){.wrap{max-width:980px}.games{grid-template-columns:repeat(3,1fr)}.badge{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px 16px}.art{width:150px;height:150px}.go{display:none}}
+
+/* no-scroll phone layout */
+html,body{height:100%;overflow:hidden}
+.wrap{height:100dvh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom))}
+header{margin-bottom:10px}
+h1{font-size:clamp(34px,10vw,48px);margin:2px 0 2px}
+.sub{font-size:13.5px}
+.games{flex:1 1 auto;min-height:0;gap:10px;grid-template-rows:repeat(3,minmax(0,1fr))}
+.badge{position:relative;min-height:0;grid-template-columns:84px 1fr auto;gap:11px;padding:9px 10px;border-radius:20px}
+.art{width:84px;height:84px;border-radius:16px}
+.txt{min-width:0}
+.txt h2{font-size:20px;margin:0 0 2px}
+.txt p{font-size:13px;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{margin-top:5px;padding:2px 8px;font-size:10px}
+.go{width:32px;height:32px;font-size:20px}
+footer{margin-top:8px;font-size:12px}
+.live{display:flex;align-items:center;gap:6px;margin-top:6px;min-height:18px;font-size:12.5px;font-weight:800;line-height:1.2;color:#8a7667;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live .dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#c9bba9}
+.badge.is-live{border-color:#1f9d55;background:#fffdf2;box-shadow:0 6px 0 #146c3a,0 0 0 4px rgba(46,204,113,.28),0 0 26px 6px rgba(255,197,61,.55)}
+.badge.is-live:active{box-shadow:0 2px 0 #146c3a,0 0 0 4px rgba(46,204,113,.28),0 0 18px 4px rgba(255,197,61,.5)}
+.badge.is-live .live{color:#146c3a}
+.badge.is-live .live .dot{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:livepulse 1.4s ease-out infinite}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.75)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media (max-height:600px){.art{width:68px;height:68px}.badge{grid-template-columns:68px 1fr auto}.txt p{display:none}}
+@media (min-width:760px){.games{grid-template-rows:none}.badge{grid-template-columns:1fr;padding:18px 14px}.art{width:130px;height:130px}.live{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.badge.is-live .live .dot{animation:none}}
 </style>
 </head>
 <body>
@@ -72,6 +98,7 @@ footer{margin-top:24px;text-align:center;font-size:13px;color:#cdbfe0}
         <h2>Schulz Family Game Night</h2>
         <p>Play your funniest card on the prompt, then vote for the winner.</p>
         <span class="tag">Card game · 3–6 players</span>
+        <span class="live" data-live="gamenight" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="live-text">Checking rooms…</span></span>
       </div>
       <span class="go" aria-hidden="true">›</span>
     </a>
@@ -93,6 +120,7 @@ footer{margin-top:24px;text-align:center;font-size:13px;color:#cdbfe0}
         <h2>Secret Sauce</h2>
         <p>Pull off your secret mission at dinner before someone catches you.</p>
         <span class="tag">Secret missions · 3–10 players</span>
+        <span class="live" data-live="missions" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="live-text">Checking rooms…</span></span>
       </div>
       <span class="go" aria-hidden="true">›</span>
     </a>
@@ -113,6 +141,7 @@ footer{margin-top:24px;text-align:center;font-size:13px;color:#cdbfe0}
         <h2>Most Likely To</h2>
         <p>Read the prompt and vote for the friend who fits it best.</p>
         <span class="tag">Voting game · 3–10 players</span>
+        <span class="live" data-live="mostlikely" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="live-text">Checking rooms…</span></span>
       </div>
       <span class="go" aria-hidden="true">›</span>
     </a>
@@ -120,5 +149,105 @@ footer{margin-top:24px;text-align:center;font-size:13px;color:#cdbfe0}
 
   <footer>Log in with your name and a PIN</footer>
 </main>
+
+<script type="module">
+// Live room presence for the Games hub. Reads the small public summaries each
+// game publishes under gamesLive/{game}/{code}, plus legacy word-code rooms.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+const ACTIVE_MS = 4 * 60 * 60 * 1000;
+const GAMES = {
+  gamenight: { done: ["winner"], words: ["MOTH","CRAB","PUFF","LIME","TOAD","PEAR","COZY","JAZZ","FROG","PLUM","KIWI","PUMA","DODO","NEON","ZOOM","GLEE","BEAN","CAKE","DICE","ECHO","FISH","GOAT","HERB","IRIS","JADE","LARK","MINT","NEST","RUBY","SAGE","TUNA","WOLF","BOLT","DRUM","HONK","KITE","CORN","WAND","NOVA","PEBB"] },
+  missions: { done: ["reveal"], words: ["SAUCE","GRAVY","TURKY","NOEL","JOLLY","MERRY","TART","PLUM","COCOA","FEAST","YULE","SNOW","STAR","GIFT","TREE","HAM","PIE","CAKE","FIGGY","SLEIGH"] },
+  mostlikely: { done: ["over"], words: ["LIKELY","DRAMA","GOSSIP","SHOTS","CHAOS","SPICY","WILD","LEGEND","ROAST","PARTY","JUICY","TEASE","BRUNCH","KARAOKE","HANGOV","TROUBLE","MESSY","SAUCY","NAUGHTY","ICONIC"] },
+};
+const state = {};
+for (const g of Object.keys(GAMES)) state[g] = { live: {}, legacy: {}, exists: {}, watch: {} };
+
+function latest(...vals) {
+  let t = 0;
+  for (const v of vals) if (typeof v === "number" && v > t) t = v;
+  return t;
+}
+
+function activeRooms(game) {
+  const now = Date.now();
+  const cfg = GAMES[game];
+  const out = new Map();
+  for (const [code, v] of Object.entries(state[game].live)) {
+    if (!v || typeof v !== "object") continue;
+    if (cfg.done.includes(String(v.phase))) continue;
+    if (now - Number(v.updatedAt || 0) > ACTIVE_MS) continue;
+    if (state[game].exists[code] === false) continue; // room was deleted
+    out.set(code, Number(v.players) || 0);
+  }
+  for (const [code, v] of Object.entries(state[game].legacy)) {
+    if (out.has(code) || !v || !v.meta) continue;
+    const m = v.meta;
+    if (cfg.done.includes(String(m.phase))) continue;
+    const players = v.players && typeof v.players === "object" ? Object.values(v.players) : [];
+    const t = latest(m.createdAt, m.startedAt, m.deadline, m.endsAt, m.revealEndsAt, ...players.map((p) => p && p.joinedAt));
+    if (!t || now - t > ACTIVE_MS) continue;
+    out.set(code, players.length);
+  }
+  return [...out.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+}
+
+function render(game) {
+  const el = document.querySelector('.live[data-live="' + game + '"]');
+  if (!el) return;
+  const card = el.closest(".badge");
+  const text = el.querySelector(".live-text");
+  const rooms = activeRooms(game);
+  if (!rooms.length) {
+    card.classList.remove("is-live");
+    card.removeAttribute("data-live-rooms");
+    text.textContent = "No active room";
+    return;
+  }
+  const total = rooms.reduce((n, r) => n + r[1], 0);
+  const people = total + (total === 1 ? " player" : " players");
+  text.textContent = rooms.length === 1
+    ? "Live · " + people + " in " + rooms[0][0]
+    : "Live · " + people + " across " + rooms.length + " rooms";
+  card.classList.add("is-live");
+  card.setAttribute("data-live-rooms", rooms.map((r) => r[0] + ":" + r[1]).join(","));
+}
+
+function renderAll() { for (const g of Object.keys(GAMES)) render(g); }
+
+async function start() {
+  const app = initializeApp({
+    apiKey: "AIzaSyALDF-z2uZONruRz2EXbJAfWKHnW4FS5qA",
+    authDomain: "thirstyfrog-e2aed.firebaseapp.com",
+    databaseURL: "https://thirstyfrog-e2aed-default-rtdb.firebaseio.com",
+    projectId: "thirstyfrog-e2aed",
+  });
+  await signInAnonymously(getAuth(app));
+  const db = getDatabase(app);
+  for (const [game, cfg] of Object.entries(GAMES)) {
+    onValue(ref(db, "gamesLive/" + game), (snap) => {
+      state[game].live = snap.val() || {};
+      for (const code of Object.keys(state[game].live)) {
+        if (state[game].watch[code] || !/^[A-Z0-9]{3,8}$/.test(code)) continue;
+        state[game].watch[code] = true;
+        onValue(ref(db, game + "/rooms/" + code + "/meta"), (ms) => { state[game].exists[code] = ms.exists(); render(game); }, () => undefined);
+      }
+      render(game);
+    }, () => { state[game].live = {}; render(game); });
+    for (const code of cfg.words) {
+      const slot = (state[game].legacy[code] = { meta: null, players: null });
+      onValue(ref(db, game + "/rooms/" + code + "/meta"), (snap) => { slot.meta = snap.val(); render(game); }, () => undefined);
+      onValue(ref(db, game + "/rooms/" + code + "/players"), (snap) => { slot.players = snap.val(); render(game); }, () => undefined);
+    }
+  }
+  window.setInterval(renderAll, 60 * 1000);
+}
+start().catch(() => {
+  for (const el of document.querySelectorAll(".live .live-text")) el.textContent = "";
+});
+</script>
 </body>
 </html>
