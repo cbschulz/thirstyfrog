@@ -15,56 +15,41 @@
 @font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal-Br8yIETf.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal-Dz8SOQK_.woff2) format("woff2")}
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;height:100%;overflow:hidden}
 body{min-height:100dvh;color:#fff6e8;font-family:Nunito,"Trebuchet MS",sans-serif;font-weight:600;
  background-color:#2a1248;
  background-image:radial-gradient(circle at 18px 18px,rgba(255,246,232,.07) 1.5px,transparent 1.6px),radial-gradient(circle at 8% -10%,rgba(255,196,90,.55),transparent 34%),radial-gradient(circle at 110% 0%,rgba(226,61,91,.38),transparent 32%),linear-gradient(#54248a,#2a1248 42%,#1a0e2e);
  background-size:26px 26px,auto,auto,auto;background-attachment:fixed}
-.wrap{max-width:560px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom))}
-header{text-align:center;margin-bottom:22px}
-.eyebrow{margin:0;font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ffc53d}
-h1{margin:6px 0 6px;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:clamp(44px,13vw,64px);line-height:1;text-shadow:0 4px 0 #1a0e2e,0 8px 18px rgba(0,0,0,.35)}
-.sub{margin:0;font-size:16px;color:#f1e4d2}
-.games{display:grid;gap:16px}
-.badge{display:grid;grid-template-columns:104px 1fr auto;align-items:center;gap:14px;padding:14px;border-radius:24px;
- background:#fff6e8;color:#24160f;text-decoration:none;border:3px solid #24160f;box-shadow:0 6px 0 #24160f,0 14px 26px rgba(0,0,0,.35);
+.wrap{max-width:560px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))}
+header{flex:0 0 auto;text-align:center;margin-bottom:8px}
+.eyebrow{margin:0;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffc53d}
+h1{margin:1px 0 2px;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:clamp(30px,8.6vw,44px);line-height:1;text-shadow:0 3px 0 #1a0e2e,0 6px 14px rgba(0,0,0,.35)}
+.sub{margin:0;font-size:12.5px;color:#f1e4d2}
+.games{flex:1 1 auto;min-height:0;display:grid;gap:8px;grid-template-rows:repeat(4,minmax(0,1fr))}
+.badge{position:relative;min-height:0;display:grid;grid-template-columns:68px 1fr auto;align-items:center;gap:10px;padding:7px 9px;border-radius:18px;
+ background:#fff6e8;color:#24160f;text-decoration:none;border:3px solid #24160f;box-shadow:0 5px 0 #24160f,0 10px 18px rgba(0,0,0,.32);
  -webkit-tap-highlight-color:transparent;transition:transform .08s ease,box-shadow .08s ease}
-.badge:active{transform:translateY(4px);box-shadow:0 2px 0 #24160f,0 8px 16px rgba(0,0,0,.3)}
-.badge:focus-visible{outline:4px solid #ffc53d;outline-offset:3px}
-.art{width:104px;height:104px;border-radius:20px;display:block;border:3px solid #24160f}
-.txt h2{margin:0 0 4px;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:24px;line-height:1.05}
-.txt p{margin:0;font-size:14.5px;line-height:1.3;color:#5c4638}
-.tag{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff6e8}
-.go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffc53d;border:3px solid #24160f;font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;line-height:1}
-.cards .tag{background:#6b2fb3}.sauce .tag{background:#c8202a}.likely .tag{background:#0f766e}
-footer{margin-top:24px;text-align:center;font-size:13px;color:#cdbfe0}
-@media (max-width:370px){.badge{grid-template-columns:86px 1fr auto;gap:10px;padding:12px}.art{width:86px;height:86px}.txt h2{font-size:21px}.go{width:32px;height:32px;font-size:19px}}
-@media (min-width:760px){.wrap{max-width:980px}.games{grid-template-columns:repeat(3,1fr)}.badge{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px 16px}.art{width:150px;height:150px}.go{display:none}}
-
-/* no-scroll phone layout */
-html,body{height:100%;overflow:hidden}
-.wrap{height:100dvh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom))}
-header{margin-bottom:10px}
-h1{font-size:clamp(34px,10vw,48px);margin:2px 0 2px}
-.sub{font-size:13.5px}
-.games{flex:1 1 auto;min-height:0;gap:10px;grid-template-rows:repeat(3,minmax(0,1fr))}
-.badge{position:relative;min-height:0;grid-template-columns:84px 1fr auto;gap:11px;padding:9px 10px;border-radius:20px}
-.art{width:84px;height:84px;border-radius:16px}
-.txt{min-width:0}
-.txt h2{font-size:20px;margin:0 0 2px}
-.txt p{font-size:13px;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tag{margin-top:5px;padding:2px 8px;font-size:10px}
-.go{width:32px;height:32px;font-size:20px}
-footer{margin-top:8px;font-size:12px}
-.live{display:flex;align-items:center;gap:6px;margin-top:6px;min-height:18px;font-size:12.5px;font-weight:800;line-height:1.2;color:#8a7667;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.live .dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#c9bba9}
-.badge.is-live{border-color:#1f9d55;background:#fffdf2;box-shadow:0 6px 0 #146c3a,0 0 0 4px rgba(46,204,113,.28),0 0 26px 6px rgba(255,197,61,.55)}
-.badge.is-live:active{box-shadow:0 2px 0 #146c3a,0 0 0 4px rgba(46,204,113,.28),0 0 18px 4px rgba(255,197,61,.5)}
+.badge:active{transform:translateY(3px);box-shadow:0 2px 0 #24160f,0 6px 12px rgba(0,0,0,.28)}
+.badge:focus-visible{outline:4px solid #ffc53d;outline-offset:2px}
+.art{width:68px;height:68px;border-radius:14px;display:block;border:2.5px solid #24160f;flex:0 0 auto}
+.txt{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.txt h2{margin:0 0 1px;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:17.5px;line-height:1.06;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txt p{margin:0;font-size:12px;line-height:1.2;color:#5c4638;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta-row{display:flex;align-items:center;gap:6px;margin-top:4px;min-width:0;flex-wrap:nowrap}
+.tag{flex:0 0 auto;display:inline-block;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff6e8;line-height:1.2}
+.go{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffc53d;border:2.5px solid #24160f;font-family:Fredoka,sans-serif;font-weight:700;font-size:19px;line-height:1}
+.cards .tag{background:#6b2fb3}.sauce .tag{background:#c8202a}.likely .tag{background:#0f766e}.knowme .tag{background:#b91c5c}
+.live{display:flex;align-items:center;gap:5px;margin-top:3px;min-height:15px;font-size:11.5px;font-weight:800;line-height:1.15;color:#8a7667;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live .dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#c9bba9}
+.badge.is-live{border-color:#1f9d55;background:#fffdf2;box-shadow:0 5px 0 #146c3a,0 0 0 3px rgba(46,204,113,.28),0 0 22px 4px rgba(255,197,61,.5)}
+.badge.is-live:active{box-shadow:0 2px 0 #146c3a,0 0 0 3px rgba(46,204,113,.28),0 0 14px 3px rgba(255,197,61,.45)}
 .badge.is-live .live{color:#146c3a}
 .badge.is-live .live .dot{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:livepulse 1.4s ease-out infinite}
-@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.75)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-@media (max-height:600px){.art{width:68px;height:68px}.badge{grid-template-columns:68px 1fr auto}.txt p{display:none}}
-@media (min-width:760px){.games{grid-template-rows:none}.badge{grid-template-columns:1fr;padding:18px 14px}.art{width:130px;height:130px}.live{justify-content:center}}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.75)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+footer{flex:0 0 auto;margin-top:7px;text-align:center;font-size:11.5px;color:#cdbfe0}
+@media (max-height:675px){.badge{grid-template-columns:62px 1fr auto;gap:9px;padding:6px 8px}.art{width:62px;height:62px}.txt h2{font-size:16.5px}.txt p{-webkit-line-clamp:1}}
+@media (max-width:370px){.badge{grid-template-columns:60px 1fr auto;gap:8px;padding:6px 8px}.art{width:60px;height:60px}.txt h2{font-size:16px}.go{width:28px;height:28px;font-size:17px}}
+@media (min-width:760px){.wrap{max-width:920px;padding:24px 20px}.games{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:16px}.badge{grid-template-columns:108px 1fr auto;padding:14px 16px;gap:14px}.art{width:108px;height:108px}.txt h2{font-size:21px}.txt p{font-size:13.5px;-webkit-line-clamp:2}.live{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.badge.is-live .live .dot{animation:none}}
 </style>
 </head>
@@ -97,7 +82,7 @@ footer{margin-top:8px;font-size:12px}
       <div class="txt">
         <h2>Schulz Family Game Night</h2>
         <p>Play your funniest card on the prompt, then vote for the winner.</p>
-        <span class="tag">Card game · 3–6 players</span>
+        <div class="meta-row"><span class="tag">Card game · 3–6 players</span></div>
         <span class="live" data-live="gamenight" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="live-text">Checking rooms…</span></span>
       </div>
       <span class="go" aria-hidden="true">›</span>
@@ -119,7 +104,7 @@ footer{margin-top:8px;font-size:12px}
       <div class="txt">
         <h2>Secret Sauce</h2>
         <p>Pull off your secret mission at dinner before someone catches you.</p>
-        <span class="tag">Secret missions · 3–10 players</span>
+        <div class="meta-row"><span class="tag">Secret missions · 3–10 players</span></div>
         <span class="live" data-live="missions" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="live-text">Checking rooms…</span></span>
       </div>
       <span class="go" aria-hidden="true">›</span>
@@ -140,8 +125,27 @@ footer{margin-top:8px;font-size:12px}
       <div class="txt">
         <h2>Most Likely To</h2>
         <p>Read the prompt and vote for the friend who fits it best.</p>
-        <span class="tag">Voting game · 3–10 players</span>
+        <div class="meta-row"><span class="tag">Voting game · 3–10 players</span></div>
         <span class="live" data-live="mostlikely" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="live-text">Checking rooms…</span></span>
+      </div>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+
+    <a class="badge knowme" href="/knowme/" data-game="knowme">
+      <svg class="art" viewBox="0 0 120 120" role="img" aria-label="Couple hearts for How Well Do You Know Me">
+        <rect width="120" height="120" rx="20" fill="#8f1548"/>
+        <circle cx="102" cy="20" r="36" fill="#c81e5e" opacity=".6"/>
+        <circle cx="20" cy="106" r="30" fill="#541130" opacity=".65"/>
+        <rect x="18" y="24" width="56" height="52" rx="14" fill="#fff6e8" stroke="#24160f" stroke-width="3.5"/>
+        <path d="M46 63S31 53 31 43a8 8 0 0 1 15-3.8A8 8 0 0 1 61 43c0 10-15 20-15 20z" fill="#e11d62" stroke="#24160f" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="46" y="44" width="56" height="52" rx="14" fill="#ffc53d" stroke="#24160f" stroke-width="3.5"/>
+        <text x="74" y="81" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#24160f">?</text>
+      </svg>
+      <div class="txt">
+        <h2>How Well Do You Know Me?</h2>
+        <p>Take turns in the hot seat and guess your spouse&apos;s exact pick.</p>
+        <div class="meta-row"><span class="tag">Couples · 2 players</span></div>
+        <span class="live" data-live="knowme" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="live-text">Checking rooms…</span></span>
       </div>
       <span class="go" aria-hidden="true">›</span>
     </a>
@@ -162,6 +166,7 @@ const GAMES = {
   gamenight: { done: ["winner"], words: ["MOTH","CRAB","PUFF","LIME","TOAD","PEAR","COZY","JAZZ","FROG","PLUM","KIWI","PUMA","DODO","NEON","ZOOM","GLEE","BEAN","CAKE","DICE","ECHO","FISH","GOAT","HERB","IRIS","JADE","LARK","MINT","NEST","RUBY","SAGE","TUNA","WOLF","BOLT","DRUM","HONK","KITE","CORN","WAND","NOVA","PEBB"] },
   missions: { done: ["reveal"], words: ["SAUCE","GRAVY","TURKY","NOEL","JOLLY","MERRY","TART","PLUM","COCOA","FEAST","YULE","SNOW","STAR","GIFT","TREE","HAM","PIE","CAKE","FIGGY","SLEIGH"] },
   mostlikely: { done: ["over"], words: ["LIKELY","DRAMA","GOSSIP","SHOTS","CHAOS","SPICY","WILD","LEGEND","ROAST","PARTY","JUICY","TEASE","BRUNCH","KARAOKE","HANGOV","TROUBLE","MESSY","SAUCY","NAUGHTY","ICONIC"] },
+  knowme: { done: ["over"], words: ["DATE","LOVE","KISS","WINE","COZY","VOWS","PAIR","SOFA","HONEY","SPARK","BLUSH","SWEET","CHARM","FLIRT","CRUSH","MATCH","HEART","DREAM","LUCKY","MAGIC"] },
 };
 const state = {};
 for (const g of Object.keys(GAMES)) state[g] = { live: {}, legacy: {}, exists: {}, watch: {} };
