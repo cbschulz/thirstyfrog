@@ -4,6 +4,7 @@ import { createContext, runInContext } from 'vm';
 const sandbox = createContext({});
 sandbox.globalThis = sandbox;
 runInContext(readFileSync(new URL('../../golf/market.js', import.meta.url), 'utf8'), sandbox);
+runInContext(readFileSync(new URL('../../golf/lines.js', import.meta.url), 'utf8'), sandbox);
 runInContext(readFileSync(new URL('./lines.js', import.meta.url), 'utf8'), sandbox);
 const L = sandbox.BigFourLines;
 const board = JSON.parse(readFileSync(new URL('./wk17.json', import.meta.url), 'utf8'));
@@ -59,7 +60,9 @@ if (L.slipsForMarket({ line: -1, side: '' }, 0).length !== 0) throw new Error('c
 
 const page = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 if (!page.includes('marketSlip(line,i)')) throw new Error('board missing single market slip');
-if (/slipIf\(line,i,row\.side\.id\)/.test(page)) throw new Error('row still renders its own slip');
+if (/pillbtn/.test(page) || />YES</.test(page) || />NO</.test(page)) throw new Error('Yes/No pills remain');
 if ((page.match(/id="slip"/g) || []).length !== 1) throw new Error('slip template count');
+if (!page.includes('compactChart')) throw new Error('markets missing compact charts');
+if (!page.includes('featured')) throw new Error('moneyline should keep the matchup chart');
 
 console.log('lines ok', moved.map(s => s.cents).join(','), afterEqual.map(s => s.cents).join(','));

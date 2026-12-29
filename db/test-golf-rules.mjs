@@ -213,6 +213,15 @@ await check('line 15 bet and score entry', async () => {
   await assertSucceeds(alice().ref('golf_overrides/colonial/2026-11-02/g1/0').set({ result: 'o1', n: 'Alice A', t: Date.now() }));
 });
 
+await check('member can write live line and history', async () => {
+  await seed();
+  await assertSucceeds(alice().ref('golf_prices/colonial/2026-11-02/g1/0/now/o0').set({ c: 36, t: Date.now() }));
+  await assertSucceeds(alice().ref('golf_prices/colonial/2026-11-02/g1/0/hist/o0/open').set({ c: 36, t: Date.now(), src: 'open' }));
+  await assertFails(alice().ref('golf_prices/colonial/2026-11-02/g1/0/hist/o0/open').set({ c: 40, t: Date.now(), src: 'move' }));
+  await assertFails(alice().ref('golf_prices/colonial/2026-11-02/g1/0/now/o0').set({ c: 99, t: Date.now() }));
+  await assertFails(testEnv.authenticatedContext('stranger', { email: 's@example.com' }).database().ref('golf_prices/colonial/2026-11-02/g1/0/now/o0').set({ c: 36, t: Date.now() }));
+});
+
 await check('activity hides private fields', async () => {
   await seed(async (db) => { await db.ref('golf_accounts/alice').set(grant('Alice A')); });
   const updates = betUpdate('alice', 'Alice A', 200, { amount: 5, bid: 'bet00005' });

@@ -1,0 +1,33 @@
+{
+  "golf_prices": {
+    "$club": {
+      "$date": {
+        "$gid": {
+          "$line": {
+            "now": {
+              "$side": {
+                ".write": "auth != null && root.child('golf_members').child($club).child(auth.uid).exists() && $side.matches(/^[a-z0-9]{1,8}$/)",
+                ".validate": "newData.hasChildren(['c','t'])",
+                "c": { ".validate": "newData.isNumber() && newData.val() >= 8 && newData.val() <= 92 && newData.val() % 1 === 0" },
+                "t": { ".validate": "newData.isNumber()" },
+                "$other": { ".validate": false }
+              }
+            },
+            "hist": {
+              "$side": {
+                "$hid": {
+                  ".write": "auth != null && !data.exists() && root.child('golf_members').child($club).child(auth.uid).exists() && $side.matches(/^[a-z0-9]{1,8}$/)",
+                  ".validate": "newData.hasChildren(['c','t','src'])",
+                  "c": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 99" },
+                  "t": { ".validate": "newData.isNumber()" },
+                  "src": { ".validate": "newData.isString() && newData.val().matches(/^(open|move)$/)" },
+                  "$other": { ".validate": false }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
