@@ -1,0 +1,534 @@
+{
+  "path": "fantasy/bigfour/2026-wk17",
+  "title": "Big Four \u2013 Keepers & Losers \u00b7 Week 17 Finals",
+  "league": 179759,
+  "scoring": "full PPR",
+  "note": "Bijan (knee) and CeeDee (concussion) are questionable. Lines may move.",
+  "rules": "Official final Yahoo Week 17 points, league 179759, full PPR. Ties on top scorer are a dead heat. A player who does not play: his props are void and refunded, and he loses the top-scorer market.",
+  "teams": [
+    {
+      "id": "dave",
+      "name": "Dave",
+      "manager": "Nathan",
+      "match": "Championship"
+    },
+    {
+      "id": "legal",
+      "name": "4x The Legal Limit",
+      "manager": "Stephen",
+      "match": "Championship"
+    },
+    {
+      "id": "highview",
+      "name": "Highview Jacks",
+      "manager": "Stephen",
+      "match": "3rd Place"
+    },
+    {
+      "id": "tulsa",
+      "name": "Tulsa Drillers",
+      "manager": "Patrick",
+      "match": "3rd Place"
+    }
+  ],
+  "players": [
+    {
+      "id": "allen",
+      "name": "Josh Allen",
+      "match": "Championship"
+    },
+    {
+      "id": "goff",
+      "name": "Jared Goff",
+      "match": "Championship"
+    },
+    {
+      "id": "bowers",
+      "name": "Brock Bowers",
+      "match": "Championship"
+    },
+    {
+      "id": "jeanty",
+      "name": "Ashton Jeanty",
+      "match": "Championship"
+    },
+    {
+      "id": "bijan",
+      "name": "Bijan Robinson",
+      "match": "Championship"
+    },
+    {
+      "id": "champ_field",
+      "name": "Field, championship",
+      "match": "Championship",
+      "field": true
+    },
+    {
+      "id": "purdy",
+      "name": "Brock Purdy",
+      "match": "3rd Place"
+    },
+    {
+      "id": "jsn",
+      "name": "Jaxon Smith-Njigba",
+      "match": "3rd Place"
+    },
+    {
+      "id": "williams",
+      "name": "Caleb Williams",
+      "match": "3rd Place"
+    },
+    {
+      "id": "cmc",
+      "name": "Christian McCaffrey",
+      "match": "3rd Place"
+    },
+    {
+      "id": "chase",
+      "name": "Ja'Marr Chase",
+      "match": "3rd Place"
+    },
+    {
+      "id": "lamb",
+      "name": "CeeDee Lamb",
+      "match": "3rd Place"
+    },
+    {
+      "id": "third_field",
+      "name": "Field, 3rd place",
+      "match": "3rd Place",
+      "field": true
+    }
+  ],
+  "lines": [
+    {
+      "section": "Championship",
+      "kind": "ml",
+      "title": "Championship winner",
+      "lock": "2027-01-02T15:30:00-06:00",
+      "outcomes": [
+        {
+          "name": "Dave",
+          "odds": "-280"
+        },
+        {
+          "name": "4x The Legal Limit",
+          "odds": "+225"
+        }
+      ],
+      "settle": {
+        "type": "winner",
+        "a": "dave",
+        "b": "legal"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798925400000
+    },
+    {
+      "section": "Championship",
+      "kind": "ml",
+      "title": "Championship spread",
+      "lock": "2027-01-02T15:30:00-06:00",
+      "outcomes": [
+        {
+          "name": "Dave -24.5",
+          "odds": "-112"
+        },
+        {
+          "name": "4x The Legal Limit +24.5",
+          "odds": "-107"
+        }
+      ],
+      "settle": {
+        "type": "spread",
+        "fav": "dave",
+        "dog": "legal",
+        "line": 24.5
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798925400000
+    },
+    {
+      "section": "Championship",
+      "kind": "ou",
+      "title": "Dave team total",
+      "lock": "2027-01-02T15:30:00-06:00",
+      "line": 135.5,
+      "over": "-113",
+      "under": "-106",
+      "settle": {
+        "type": "team",
+        "team": "dave"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798925400000
+    },
+    {
+      "section": "Championship",
+      "kind": "ou",
+      "title": "Legal Limit team total",
+      "lock": "2027-01-02T15:30:00-06:00",
+      "line": 111.5,
+      "over": "-106",
+      "under": "-113",
+      "settle": {
+        "type": "team",
+        "team": "legal"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798925400000
+    },
+    {
+      "section": "Championship",
+      "kind": "ou",
+      "title": "Championship game total",
+      "lock": "2027-01-02T15:30:00-06:00",
+      "line": 246.5,
+      "over": "-112",
+      "under": "-107",
+      "settle": {
+        "type": "game",
+        "a": "dave",
+        "b": "legal"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798925400000
+    },
+    {
+      "section": "Championship",
+      "kind": "ml",
+      "title": "Championship top-scoring starter",
+      "lock": "2027-01-02T15:30:00-06:00",
+      "deadheat": true,
+      "outcomes": [
+        {
+          "name": "Josh Allen",
+          "odds": "+133"
+        },
+        {
+          "name": "Jared Goff",
+          "odds": "+509"
+        },
+        {
+          "name": "Brock Bowers",
+          "odds": "+740"
+        },
+        {
+          "name": "Ashton Jeanty",
+          "odds": "+910"
+        },
+        {
+          "name": "Bijan Robinson",
+          "odds": "+1502"
+        },
+        {
+          "name": "Field",
+          "odds": "+484"
+        }
+      ],
+      "settle": {
+        "type": "top",
+        "players": [
+          "allen",
+          "goff",
+          "bowers",
+          "jeanty",
+          "bijan"
+        ],
+        "field": "champ_field"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798925400000
+    },
+    {
+      "section": "Championship",
+      "kind": "ou",
+      "title": "Bijan Robinson points",
+      "lock": "2027-01-03T12:00:00-06:00",
+      "line": 16.5,
+      "over": "-108",
+      "under": "-110",
+      "player": "bijan",
+      "settle": {
+        "type": "player",
+        "player": "bijan"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798999200000
+    },
+    {
+      "section": "Championship",
+      "kind": "ou",
+      "title": "Brock Bowers points",
+      "lock": "2027-01-03T15:05:00-06:00",
+      "line": 19.5,
+      "over": "-108",
+      "under": "-111",
+      "player": "bowers",
+      "settle": {
+        "type": "player",
+        "player": "bowers"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1799010300000
+    },
+    {
+      "section": "Championship",
+      "kind": "ou",
+      "title": "Ashton Jeanty points",
+      "lock": "2027-01-03T15:05:00-06:00",
+      "line": 18.5,
+      "over": "-115",
+      "under": "-104",
+      "player": "jeanty",
+      "settle": {
+        "type": "player",
+        "player": "jeanty"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1799010300000
+    },
+    {
+      "section": "3rd Place",
+      "kind": "ml",
+      "title": "3rd place winner",
+      "lock": "2026-12-31T19:15:00-06:00",
+      "outcomes": [
+        {
+          "name": "Tulsa Drillers",
+          "odds": "-210"
+        },
+        {
+          "name": "Highview Jacks",
+          "odds": "+170"
+        }
+      ],
+      "settle": {
+        "type": "winner",
+        "a": "tulsa",
+        "b": "highview"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798766100000
+    },
+    {
+      "section": "3rd Place",
+      "kind": "ml",
+      "title": "3rd place spread",
+      "lock": "2026-12-31T19:15:00-06:00",
+      "outcomes": [
+        {
+          "name": "Tulsa Drillers -18.5",
+          "odds": "-108"
+        },
+        {
+          "name": "Highview Jacks +18.5",
+          "odds": "-111"
+        }
+      ],
+      "settle": {
+        "type": "spread",
+        "fav": "tulsa",
+        "dog": "highview",
+        "line": 18.5
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798766100000
+    },
+    {
+      "section": "3rd Place",
+      "kind": "ou",
+      "title": "Highview team total",
+      "lock": "2027-01-03T12:00:00-06:00",
+      "line": 123.5,
+      "over": "-114",
+      "under": "-105",
+      "settle": {
+        "type": "team",
+        "team": "highview"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798999200000
+    },
+    {
+      "section": "3rd Place",
+      "kind": "ou",
+      "title": "Tulsa team total",
+      "lock": "2026-12-31T19:15:00-06:00",
+      "line": 142.5,
+      "over": "-108",
+      "under": "-111",
+      "settle": {
+        "type": "team",
+        "team": "tulsa"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798766100000
+    },
+    {
+      "section": "3rd Place",
+      "kind": "ou",
+      "title": "3rd place game total",
+      "lock": "2026-12-31T19:15:00-06:00",
+      "line": 266.5,
+      "over": "-108",
+      "under": "-111",
+      "settle": {
+        "type": "game",
+        "a": "tulsa",
+        "b": "highview"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798766100000
+    },
+    {
+      "section": "3rd Place",
+      "kind": "ml",
+      "title": "3rd place top-scoring starter",
+      "lock": "2026-12-31T19:15:00-06:00",
+      "deadheat": true,
+      "outcomes": [
+        {
+          "name": "Brock Purdy",
+          "odds": "+278"
+        },
+        {
+          "name": "Jaxon Smith-Njigba",
+          "odds": "+393"
+        },
+        {
+          "name": "Caleb Williams",
+          "odds": "+539"
+        },
+        {
+          "name": "Christian McCaffrey",
+          "odds": "+676"
+        },
+        {
+          "name": "Ja'Marr Chase",
+          "odds": "+740"
+        },
+        {
+          "name": "Field",
+          "odds": "+477"
+        }
+      ],
+      "settle": {
+        "type": "top",
+        "players": [
+          "purdy",
+          "jsn",
+          "williams",
+          "cmc",
+          "chase"
+        ],
+        "field": "third_field"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798766100000
+    },
+    {
+      "section": "3rd Place",
+      "kind": "ou",
+      "title": "CeeDee Lamb points",
+      "lock": "2027-01-03T12:00:00-06:00",
+      "line": 17.5,
+      "over": "-107",
+      "under": "-112",
+      "player": "lamb",
+      "settle": {
+        "type": "player",
+        "player": "lamb"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798999200000
+    },
+    {
+      "section": "3rd Place",
+      "kind": "ou",
+      "title": "Jaxon Smith-Njigba points",
+      "lock": "2027-01-03T12:00:00-06:00",
+      "line": 23.5,
+      "over": "-108",
+      "under": "-111",
+      "player": "jsn",
+      "settle": {
+        "type": "player",
+        "player": "jsn"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798999200000
+    },
+    {
+      "section": "3rd Place",
+      "kind": "ou",
+      "title": "Christian McCaffrey points",
+      "lock": "2027-01-03T15:25:00-06:00",
+      "line": 21.5,
+      "over": "-106",
+      "under": "-113",
+      "player": "cmc",
+      "settle": {
+        "type": "player",
+        "player": "cmc"
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1799011500000
+    },
+    {
+      "section": "Cross-matchup",
+      "kind": "ml",
+      "title": "Highest-scoring team",
+      "lock": "2026-12-31T19:15:00-06:00",
+      "deadheat": true,
+      "outcomes": [
+        {
+          "name": "Tulsa Drillers",
+          "odds": "+150"
+        },
+        {
+          "name": "Dave",
+          "odds": "+170"
+        },
+        {
+          "name": "Highview Jacks",
+          "odds": "+450"
+        },
+        {
+          "name": "4x The Legal Limit",
+          "odds": "+700"
+        }
+      ],
+      "settle": {
+        "type": "high",
+        "teams": [
+          "tulsa",
+          "dave",
+          "highview",
+          "legal"
+        ]
+      },
+      "status": "open",
+      "result": null,
+      "lockMs": 1798766100000
+    }
+  ]
+}

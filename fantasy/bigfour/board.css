@@ -1,0 +1,38 @@
+.mk .note{
+  margin:10px 0 0;
+  padding:10px 12px;
+  background:#fff8e8;
+  border:1px solid #f0e0b8;
+  border-radius:10px;
+  color:#5c4a1f;
+  font-size:13px;
+}
+.mk .msec{margin:0 0 8px}
+.mk .mhead{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:baseline;
+  margin:16px 0 0;
+}
+.mk .mhead b{font-size:16px;font-weight:700}
+.mk .mhead span,.mk .lockline{color:#8d8d8d;font-size:12px}
+.mk .pga h2{margin:22px 0 4px;font-size:22px}
+.mk .resline{margin:4px 0;color:#0c8f4e;font-weight:700;font-size:13px}
+.mk .scorebox{margin:16px 0;padding-top:4px}
+.mk .scorerow{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 72px auto;
+  gap:8px;
+  align-items:center;
+  padding:8px 0;
+  border-bottom:1px solid #f2f2f2;
+}
+.mk .scorerow b{display:block}
+.mk .scorerow .muted{display:block;margin-top:2px}
+.mk .scorerow input[type=number]{width:72px;padding:8px;text-align:center}
+.mk .scorerow label{font-size:12px;color:#666}
+.mk .override{margin:18px 0}
+.mk .override label{display:block;margin:8px 0;font-size:13px}
+.mk .override select{width:100%;margin-top:4px;padding:8px}
+.mk .tracker h2{margin:22px 0 6px;font-size:20px}

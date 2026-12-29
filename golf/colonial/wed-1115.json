@@ -103,7 +103,7 @@
     },
     {
       "kind": "ou",
-      "section": "Player Props (Gross score O/U)",
+      "section": "Player Props (Net)",
       "title": "Michael R McCoy net score",
       "status": "open",
       "result": null,
