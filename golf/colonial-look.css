@@ -124,6 +124,11 @@ body.tf .hero .hcpchips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
 body.tf .hero .hcpchips.bettors{margin-top:8px}
 body.tf .hero .hcpchips span{background:#ffffff26;padding:6px 10px;border-radius:20px;font-size:13px;color:#f3ecdc}
 body.tf .hero .hcpchips b{font-weight:800;color:#f3ecdc}
+body.tf .hero .hcptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+body.tf .hero .hcptile{background:#ffffff1f;border:1px solid rgba(201,168,106,.18);border-left:3px solid var(--accent,#c9a86a);border-radius:12px;padding:4px 7px;min-width:0;height:55px;box-sizing:border-box}
+body.tf .hero .hcptile b{display:block;font-size:11px;font-weight:800;color:#f3ecdc;line-height:1.15;white-space:nowrap}
+body.tf .hero .hcptile strong{display:block;margin-top:1px;font-size:15px;font-weight:800;color:var(--accent,#e6cf9b);font-family:Inter,system-ui,sans-serif;letter-spacing:0;line-height:1.1}
+body.tf .hero .hcptile span{display:block;margin-top:1px;font-size:10px;color:#c9c3b6;line-height:1.1;white-space:nowrap}
 body.tf .hero .stat{display:flex;gap:10px;margin-top:14px}
 body.tf .hero .stat div{flex:1;background:#ffffff1f;border-radius:12px;padding:8px 10px;font-size:11px;color:#f3ecdc;line-height:1.25}
 body.tf .hero .stat b{display:block;font-size:20px;font-weight:800;color:#f3ecdc;font-family:Inter,system-ui,sans-serif;letter-spacing:0}

@@ -72,6 +72,10 @@ const ys = [...chart.matchAll(/[ML][\d.]+ ([\d.]+)/g)].map(m => Number(m[1]));
 if (!(Math.max(...ys) - Math.min(...ys) > 20)) throw new Error('compact chart y-range too flat ' + ys.join(','));
 if (L.colorFor('Brian S Treger', 0, 'dark') !== '#3DDC97') throw new Error('colonial chart color');
 if (L.colorFor('Stephen Draper', 1, 'dark') === L.colorFor('Brian S Treger', 0, 'dark')) throw new Error('colonial colors not distinct');
+['Brian S Treger', 'Stephen Draper', 'Michael R McCoy', 'Kyle R Wright', 'Heath Todd'].forEach((name, i) => {
+  if (L.colorFor(name, i, 'dark') !== L.colorFor(name, i + 3, 'dark')) throw new Error('player color drifted for ' + name);
+});
+if (L.colorFor('Heath Todd', 4, 'dark') !== '#C084FC') throw new Error('todd color');
 
 const snippet = JSON.parse(readFileSync(new URL('../db/rules.golf.colonial.lines.snippet.json', import.meta.url), 'utf8'));
 const groupRead = snippet.golf_prices.$club.$date.$gid['.read'] || '';
