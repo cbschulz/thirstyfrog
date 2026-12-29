@@ -27,7 +27,10 @@ if (L.moveText(movedLive[0]) !== 'Open -280 → Now ' + movedLive[0].odds) throw
 const bijan = board.lines[5].outcomes.find(o => o.name === 'Bijan Robinson');
 const top = L.liveSides(board.lines[5], {});
 const bijanSide = top.find(s => s.label === 'Bijan Robinson');
-if (!bijan || bijanSide.odds !== '+1502') throw new Error('bijan open ' + JSON.stringify(bijanSide));
+if (!bijan || bijanSide.odds !== '+1502' || bijanSide.cents !== 6) throw new Error('bijan open ' + JSON.stringify(bijanSide));
+const bijanStay = L.move(top, {}, 5);
+const bijanMoved = bijanStay.find(s => s.openCents === 6);
+if (!bijanMoved || bijanMoved.cents !== 6) throw new Error('bijan opening price was clamped ' + JSON.stringify(bijanStay));
 
 const moved = L.move(
   [{ id: 'o0', cents: 74, openCents: 74, openOdds: '-280' }, { id: 'o1', cents: 31, openCents: 31, openOdds: '+225' }],
