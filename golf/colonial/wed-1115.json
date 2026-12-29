@@ -4,54 +4,337 @@
   "teeTime": "2026-12-30T11:15:00-06:00",
   "teeTimeMs": 1798650900000,
   "tee": "Colonial",
-  "course": { "tee": "III", "cr": 72.0, "slope": 130, "par": 70 },
+  "course": {
+    "tee": "III",
+    "cr": 72.0,
+    "slope": 130,
+    "par": 70
+  },
   "players": [
-    { "name": "Brian S Treger", "handicapIndex": 12.5, "courseHandicap": 16, "cart": "push", "club": "Colonial" },
-    { "name": "Stephen Draper", "handicapIndex": 10.2, "courseHandicap": 14, "cart": "push", "club": "Ridglea CC" },
-    { "name": "Michael R McCoy", "handicapIndex": 6.7, "courseHandicap": 10, "cart": "push", "club": "Colonial" },
-    { "name": "Kyle R Wright", "handicapIndex": 13.1, "courseHandicap": 17, "cart": "push", "club": "Colonial" }
+    {
+      "name": "Brian S Treger",
+      "handicapIndex": 12.5,
+      "courseHandicap": 16,
+      "cart": "push",
+      "club": "Colonial",
+      "id": "treger"
+    },
+    {
+      "name": "Stephen Draper",
+      "handicapIndex": 10.2,
+      "courseHandicap": 14,
+      "cart": "push",
+      "club": "Ridglea CC",
+      "id": "draper"
+    },
+    {
+      "name": "Michael R McCoy",
+      "handicapIndex": 6.7,
+      "courseHandicap": 10,
+      "cart": "push",
+      "club": "Colonial",
+      "id": "mccoy"
+    },
+    {
+      "name": "Kyle R Wright",
+      "handicapIndex": 13.1,
+      "courseHandicap": 17,
+      "cart": "push",
+      "club": "Colonial",
+      "id": "wright"
+    }
   ],
   "lines": [
     {
       "kind": "moneyline",
+      "section": "Outright",
       "title": "Low net in the group",
       "status": "open",
       "result": null,
       "outcomes": [
-        { "name": "Brian S Treger", "odds": "+330" },
-        { "name": "Stephen Draper", "odds": "+240" },
-        { "name": "Michael R McCoy", "odds": "+250" },
-        { "name": "Kyle R Wright", "odds": "+275" }
-      ]
+        {
+          "name": "Brian S Treger",
+          "odds": "+330"
+        },
+        {
+          "name": "Stephen Draper",
+          "odds": "+240"
+        },
+        {
+          "name": "Michael R McCoy",
+          "odds": "+250"
+        },
+        {
+          "name": "Kyle R Wright",
+          "odds": "+275"
+        }
+      ],
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9. Ties are a dead heat and the payout is split evenly.",
+      "deadheat": true
     },
     {
       "kind": "ou",
+      "section": "Player Props (Gross score O/U)",
       "title": "Best gross score",
       "status": "open",
       "result": null,
       "line": 79.5,
       "over": "+105",
-      "under": "-125"
+      "under": "-125",
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
     },
     {
       "kind": "h2h",
+      "section": "Matchups (Net)",
       "title": "Head to head, net: Brian S Treger vs Stephen Draper",
       "status": "open",
       "result": null,
       "outcomes": [
-        { "name": "Brian S Treger", "odds": "+115" },
-        { "name": "Stephen Draper", "odds": "-135" }
-      ]
+        {
+          "name": "Brian S Treger",
+          "odds": "+115"
+        },
+        {
+          "name": "Stephen Draper",
+          "odds": "-135"
+        }
+      ],
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
     },
     {
       "kind": "ou",
+      "section": "Player Props (Gross score O/U)",
       "title": "Michael R McCoy net score",
       "status": "open",
       "result": null,
       "player": "Michael R McCoy",
       "line": 69.5,
       "over": "-120",
-      "under": "+105"
+      "under": "+105",
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+    },
+    {
+      "kind": "moneyline",
+      "section": "Outright",
+      "title": "Low gross winner",
+      "status": "open",
+      "result": null,
+      "outcomes": [
+        {
+          "name": "Michael R McCoy",
+          "odds": "+120"
+        },
+        {
+          "name": "Stephen Draper",
+          "odds": "+260"
+        },
+        {
+          "name": "Brian S Treger",
+          "odds": "+400"
+        },
+        {
+          "name": "Kyle R Wright",
+          "odds": "+450"
+        }
+      ],
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9. Ties are a dead heat and the payout is split evenly.",
+      "deadheat": true
+    },
+    {
+      "kind": "yn",
+      "section": "Top 2 Finish (Net)",
+      "title": "Top 2 finish, net: Brian S Treger",
+      "status": "open",
+      "result": null,
+      "player": "Brian S Treger",
+      "outcomes": [
+        {
+          "name": "Yes",
+          "odds": "+130"
+        },
+        {
+          "name": "No",
+          "odds": "-155"
+        }
+      ],
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+    },
+    {
+      "kind": "yn",
+      "section": "Top 2 Finish (Net)",
+      "title": "Top 2 finish, net: Stephen Draper",
+      "status": "open",
+      "result": null,
+      "player": "Stephen Draper",
+      "outcomes": [
+        {
+          "name": "Yes",
+          "odds": "+100"
+        },
+        {
+          "name": "No",
+          "odds": "-120"
+        }
+      ],
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+    },
+    {
+      "kind": "yn",
+      "section": "Top 2 Finish (Net)",
+      "title": "Top 2 finish, net: Michael R McCoy",
+      "status": "open",
+      "result": null,
+      "player": "Michael R McCoy",
+      "outcomes": [
+        {
+          "name": "Yes",
+          "odds": "+105"
+        },
+        {
+          "name": "No",
+          "odds": "-125"
+        }
+      ],
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+    },
+    {
+      "kind": "yn",
+      "section": "Top 2 Finish (Net)",
+      "title": "Top 2 finish, net: Kyle R Wright",
+      "status": "open",
+      "result": null,
+      "player": "Kyle R Wright",
+      "outcomes": [
+        {
+          "name": "Yes",
+          "odds": "+115"
+        },
+        {
+          "name": "No",
+          "odds": "-140"
+        }
+      ],
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+    },
+    {
+      "kind": "h2h",
+      "section": "Matchups (Net)",
+      "title": "Head to head, net: Michael R McCoy vs Kyle R Wright",
+      "status": "open",
+      "result": null,
+      "outcomes": [
+        {
+          "name": "Michael R McCoy",
+          "odds": "-120"
+        },
+        {
+          "name": "Kyle R Wright",
+          "odds": "+100"
+        }
+      ],
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+    },
+    {
+      "kind": "ou",
+      "section": "Player Props (Gross score O/U)",
+      "title": "Brian S Treger gross score",
+      "status": "open",
+      "result": null,
+      "player": "Brian S Treger",
+      "line": 88.5,
+      "over": "-110",
+      "under": "-110",
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+    },
+    {
+      "kind": "ou",
+      "section": "Player Props (Gross score O/U)",
+      "title": "Stephen Draper gross score",
+      "status": "open",
+      "result": null,
+      "player": "Stephen Draper",
+      "line": 86.5,
+      "over": "-110",
+      "under": "-110",
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+    },
+    {
+      "kind": "ou",
+      "section": "Player Props (Gross score O/U)",
+      "title": "Michael R McCoy gross score",
+      "status": "open",
+      "result": null,
+      "player": "Michael R McCoy",
+      "line": 82.5,
+      "over": "-115",
+      "under": "-105",
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+    },
+    {
+      "kind": "ou",
+      "section": "Player Props (Gross score O/U)",
+      "title": "Kyle R Wright gross score",
+      "status": "open",
+      "result": null,
+      "player": "Kyle R Wright",
+      "line": 89.5,
+      "over": "-110",
+      "under": "-110",
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+    },
+    {
+      "kind": "moneyline",
+      "section": "Round Leaders (Net)",
+      "title": "Front 9 leader, net",
+      "status": "open",
+      "result": null,
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9. Ties are a dead heat and the payout is split evenly.",
+      "deadheat": true,
+      "outcomes": [
+        {
+          "name": "Brian S Treger",
+          "odds": "+275"
+        },
+        {
+          "name": "Stephen Draper",
+          "odds": "+250"
+        },
+        {
+          "name": "Michael R McCoy",
+          "odds": "+260"
+        },
+        {
+          "name": "Kyle R Wright",
+          "odds": "+290"
+        }
+      ]
+    },
+    {
+      "kind": "moneyline",
+      "section": "Round Leaders (Net)",
+      "title": "Back 9 leader, net",
+      "status": "open",
+      "result": null,
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9. Ties are a dead heat and the payout is split evenly.",
+      "deadheat": true,
+      "outcomes": [
+        {
+          "name": "Brian S Treger",
+          "odds": "+275"
+        },
+        {
+          "name": "Stephen Draper",
+          "odds": "+250"
+        },
+        {
+          "name": "Michael R McCoy",
+          "odds": "+260"
+        },
+        {
+          "name": "Kyle R Wright",
+          "odds": "+290"
+        }
+      ]
     }
   ]
 }

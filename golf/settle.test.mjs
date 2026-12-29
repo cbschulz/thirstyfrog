@@ -63,4 +63,16 @@ if (!html.includes('🥇') || !html.includes('🥈') || !html.includes('🥉') |
 if (!html.includes('+$15') || !html.includes('-$25') || !html.includes('Bea pays Ada $15')) throw new Error('owes ' + html);
 if (!html.includes('Cash on hand, plus open bets at cost (stakes still riding).')) throw new Error('lede');
 if (!html.includes('versus the $200 start')) throw new Error('start');
+
+const heat = S.summarize({
+  groups: { g1: { lines: [{ status: 'settled', title: 'Front 9 leader, net', result: { winners: ['o0', 'o1'], deadheat: true } }] } },
+  bets: { g1: {
+    b1: { uid: 'a', line: '0', side: 'o0', a: 10, px: 50, st: 'open' },
+    b2: { uid: 'b', line: '0', side: 'o2', a: 10, px: 50, st: 'open' }
+  } },
+  activity: { g1: { b1: { n: 'Ada', label: 'Treger' }, b2: { n: 'Bea', label: 'Wright' } } }
+});
+const adaH = heat.people.find(p => p.name === 'Ada');
+const beaH = heat.people.find(p => p.name === 'Bea');
+if (adaH.net !== 0 || beaH.net !== -10) throw new Error('deadheat ' + JSON.stringify(heat.people));
 console.log('settle math ok', done.payments, names.join(','));

@@ -51,12 +51,12 @@ function betUpdate(uid, name, bal, opts = {}) {
     club: 'colonial',
     date: '2026-11-02',
     gid: opts.gid || 'g1',
-    line: '0',
+    line: opts.line || '0',
     side: 'o0',
     label: 'Alice',
     amount: opts.amount == null ? 10 : opts.amount,
     price: 36,
-    title: 'Low net in the group',
+    title: opts.title || 'Low net in the group',
     bid: opts.bid || 'abcd1234',
     t: Date.now()
   }).updates;
@@ -191,6 +191,22 @@ await check('email account cannot use a blank email', async () => {
   const cara = testEnv.authenticatedContext('cara', { email: 'cara@example.com', firebase: { sign_in_provider: 'password' } }).database();
   await assertFails(cara.ref('users/cara').set({ first: 'Cara', last: 'C', email: '', createdAt: 1 }));
   await assertSucceeds(cara.ref('users/cara').set({ first: 'Cara', last: 'C', email: 'cara@example.com', createdAt: 1 }));
+});
+
+await check('line 15 bet and score entry', async () => {
+  await seed(async (db) => {
+    await db.ref('golf_accounts/alice').set(grant('Alice A'));
+    const lines = Array.from({ length: 16 }, (_, i) => ({ status: 'open', title: 'Market ' + i }));
+    await db.ref('golf/colonial/sheets/2026-11-02/groups/g1/lines').set(lines);
+  });
+  await assertSucceeds(alice().ref().update(betUpdate('alice', 'Alice A', 200, { amount: 5, bid: 'bet00015', line: '15', title: 'Back 9 leader, net' })));
+  await assertFails(alice().ref().update(betUpdate('alice', 'Alice A', 190, { amount: 5, bid: 'bet00016', line: '16', title: 'Too far' })));
+  const score = { f9: 41, b9: 42, n: 'Alice A', uid: 'alice', t: Date.now() };
+  await assertSucceeds(alice().ref('golf_scores/colonial/2026-11-02/g1/mccoy').set(score));
+  await assertFails(bob().ref('golf_scores/colonial/2026-11-02/g1/mccoy').set({ ...score, uid: 'alice' }));
+  await assertSucceeds(bob().ref('golf_scores/colonial/2026-11-02/g1/mccoy').set({ f9: 40, b9: 41, n: 'Bob B', uid: 'bob', t: Date.now() }));
+  await assertFails(testEnv.authenticatedContext('stranger', { email: 's@example.com' }).database().ref('golf_scores/colonial/2026-11-02/g1/mccoy').set({ f9: 40, b9: 41, n: 'Eve', uid: 'stranger', t: Date.now() }));
+  await assertSucceeds(alice().ref('golf_overrides/colonial/2026-11-02/g1/0').set({ result: 'o1', n: 'Alice A', t: Date.now() }));
 });
 
 await check('activity hides private fields', async () => {

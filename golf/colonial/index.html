@@ -18,6 +18,7 @@
 </div></main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="../settle.js"></script>
+<script src="../scores.js"></script>
 <script src="../enter.js"></script>
 <script src="../account.js"></script>
 <script src="../accountbar.js"></script>
@@ -67,6 +68,7 @@ async function load(){const u=A.currentUser;try{await ToriiAccount.ensureAccount
  const pack=groupList(d),body=pack.groups.length?pack.groups.map((g,i)=>grpHTML(g,false,pack.day,i)).join(''):grpHTML(sampleGroup(),true,null,0);
  const gmap={};pack.groups.forEach(g=>{gmap[g.id]=g});
  const books=pack.day?await dayBooks(pack.day,gmap):{bets:{},activity:{}};
+ if(pack.day){await Promise.all(Object.keys(gmap).map(async gid=>{let scores={},overrides={};try{scores=(await D.ref('golf_scores/'+CLUB+'/'+pack.day+'/'+gid).once('value')).val()||{}}catch(e){}try{overrides=(await D.ref('golf_overrides/'+CLUB+'/'+pack.day+'/'+gid).once('value')).val()||{}}catch(e){}if(window.ToriiScores)gmap[gid]=Object.assign({},gmap[gid],{lines:ToriiScores.apply(gmap[gid],scores,overrides).lines})}))}
  books.groups=gmap;books.self=await selfName(u);
 S.innerHTML=sheetHTML(pack,body,books);tickSheet()}
 let PREVIEW=false;

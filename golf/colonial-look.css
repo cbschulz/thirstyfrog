@@ -283,6 +283,25 @@ body.tf .lb div span:last-child,
 body.tf .ow div span:last-child{text-align:right}
 body.tf .ow .settleup{display:block;padding-top:12px}
 body.tf a{color:#c9a86a}
+body.tf .pga{margin:18px 0 8px}
+body.tf .pga h2,body.tf .scorebox h2{margin:0 0 8px}
+body.tf .msec{background:#16161a;border:1px solid rgba(201,168,106,.18);border-radius:12px;padding:10px 12px 4px;margin:0 0 10px}
+body.tf .mhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0 0 4px}
+body.tf .mhead b{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:#e9e3d4}
+body.tf .mhead span,.editmeta{color:#8d8a83;font-size:12px}
+body.tf .resline{margin:4px 0;color:#e6cf9b;font-weight:700}
+body.tf .scorebox{background:#16161a;border:1px solid rgba(201,168,106,.18);border-radius:12px;padding:12px;margin:12px 0}
+body.tf .scorerow{padding:10px 0;border-top:1px solid rgba(201,168,106,.12)}
+body.tf .scorerow .who b{display:block;color:#f3ecdc;font-size:16px}
+body.tf .scorerow span{display:block;color:#8d8a83;font-size:12px}
+body.tf .scorerow .ins{display:grid;grid-template-columns:1fr 1fr 52px 52px;gap:8px;align-items:end;margin-top:6px}
+body.tf .scorerow label{display:block;color:#8d8a83;font-size:11px;font-weight:700}
+body.tf .scorerow input{width:100%;padding:8px 6px;text-align:center;margin-top:2px}
+body.tf .tot{text-align:center;padding-bottom:4px}
+body.tf .tot b{display:block;color:#e6cf9b;font-size:18px}
+body.tf .override{margin:12px 0;padding:10px 12px;background:#16161a;border:1px solid rgba(201,168,106,.18);border-radius:12px}
+body.tf .override label{display:block;margin:8px 0;font-size:13px}
+body.tf .override select{width:100%;margin-top:4px;padding:8px;background:#0f0f12;color:#f3ecdc;border:1px solid rgba(201,168,106,.4);border-radius:8px}
 @media (max-width:720px){
   body.tf .acctbar .num{font-size:20px}
   body.tf .gcard .tt{font-size:26px}
