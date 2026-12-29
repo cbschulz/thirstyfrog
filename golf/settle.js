@@ -66,7 +66,7 @@
         var uid = b.uid || bid;
         var info = act[bid] || {};
         var name = info.n || b.n || 'Member';
-        if (!people[uid]) people[uid] = { uid: uid, name: name, net: 0, open: [], cash: 100, openStake: 0 };
+        if (!people[uid]) people[uid] = { uid: uid, name: name, net: 0, open: [], cash: 200, openStake: 0 };
         if (name && name !== 'Member') people[uid].name = name;
         var line = lines[Number(b.line)] || {};
         var title = info.title || line.title || 'Market';
@@ -89,7 +89,7 @@
     });
     var self = raw && raw.self;
     if (self && self.uid && !people[self.uid]) {
-      people[self.uid] = { uid: self.uid, name: self.name || 'Member', net: 0, open: [], cash: 100, openStake: 0 };
+      people[self.uid] = { uid: self.uid, name: self.name || 'Member', net: 0, open: [], cash: 200, openStake: 0 };
     }
     return { people: people, pending: pending };
   }
@@ -137,7 +137,7 @@
       });
       ow += '<div class="settleup"><b>Settle-up:</b> ' + (pays.length ? pays.join(' · ') : 'All square so far.') + '</div>';
     }
-    return '<div class="standings"><h2>Leaderboard</h2><p class="sub">Cash on hand, plus open bets at cost (stakes still riding).</p><div class="card lb">' + lb + '</div><h2>Who owes who</h2><p class="sub">Settled results only, versus the $100 start. Winners are paid from the losers\' stakes; the House pays nothing.</p><div class="card ow">' + ow + '</div></div>';
+    return '<div class="standings"><h2>Leaderboard</h2><p class="sub">Cash on hand, plus open bets at cost (stakes still riding).</p><div class="card lb">' + lb + '</div><h2>Who owes who</h2><p class="sub">Settled results only, versus the $200 start. Winners are paid from the losers\' stakes; the House pays nothing.</p><div class="card ow">' + ow + '</div></div>';
   }
   G.profit = profit;
   G.sideWins = sideWins;

@@ -6,7 +6,7 @@
 </head><body class="mk tf">
 <div class="topbar">
 <header class="mast"><div class="wrap mast-in"><a class="brand" href="/"><svg class="gate" viewBox="0 0 100 86" role="img" aria-label="Torii gate"><path fill="currentColor" d="M2 6 Q50 14 98 6 L96 15 Q50 21 4 15Z"/><rect fill="currentColor" x="10" y="19" width="80" height="6"/><rect fill="currentColor" x="46" y="25" width="8" height="11"/><rect fill="currentColor" x="13" y="31" width="74" height="6"/><path fill="currentColor" d="M22 19h9l2 61h-13z"/><path fill="currentColor" d="M69 19h9l2 61h-13z"/><rect fill="currentColor" x="17" y="78" width="19" height="6"/><rect fill="currentColor" x="64" y="78" width="19" height="6"/></svg><span class="wm"><strong>Torii</strong><em>Golf</em></span></a><a class="toplink" href="./">Tee sheet</a></div></header>
-<div id="acctbar" class="acctbar out" role="status"><a href="#gate">Enter your name to get 100 free tokens</a></div>
+<div id="acctbar" class="acctbar out" role="status"><a href="#gate">Enter your name to get 200 free tokens</a></div>
 </div>
 <main class="page"><div class="wrap">
 <div class="card" id="gate">Loading…</div>
@@ -14,6 +14,7 @@
 </div></main>
 <script src="../settle.js"></script>
 <script src="../enter.js"></script>
+<script src="../account.js"></script>
 <script src="../accountbar.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -36,6 +37,7 @@ function paint(raw, day){
   B.innerHTML='<section class="hero"><small class="keye">'+esc(eye)+'</small><h1>Today\'s settle-up</h1><p>Play money tokens. No cash value. Settled after the round, not during it.</p></section>'+body+'<p class="muted" style="margin-top:28px"><a href="./">Back to the tee sheet</a></p>';
 }
 async function load(){
+  try{await ToriiAccount.ensureAccount(D,A.currentUser)}catch(e){}
   let root;try{root=(await D.ref('golf/'+CLUB+'/sheets').once('value')).val()}catch(x){return clubForm()}
   if(!DATE){const days=Object.keys(root||{}).sort();DATE=days.length?days[days.length-1]:''}
   if(!DATE||!root||!root[DATE]||!root[DATE].groups){G.style.display='none';paint({groups:{},bets:{},activity:{}},DATE);return}
@@ -52,5 +54,5 @@ async function load(){
 let PREVIEW=false;
 A.onAuthStateChanged(async u=>{await ToriiEnter.hold();if(PREVIEW)return;if(!u){B.innerHTML='';return ToriiEnter.showName(G,A,D)}load()});
 ToriiAccountBar.mount({auth:A,db:D});
-window.renderSettlePreview=function(raw){PREVIEW=true;G.style.display='none';paint(raw, raw.date||'2026-11-01');if(window.ToriiAccountBar)ToriiAccountBar.preview({signedIn:true,bal:100,wagered:0,open:0})};
+window.renderSettlePreview=function(raw){PREVIEW=true;G.style.display='none';paint(raw, raw.date||'2026-11-01');if(window.ToriiAccountBar)ToriiAccountBar.preview({signedIn:true,bal:200,wagered:0,open:0})};
 </script></body></html>

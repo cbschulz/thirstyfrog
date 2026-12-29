@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-30",
+  "gid": "g1115",
+  "teeTime": "2026-12-30T11:15:00-06:00",
+  "teeTimeMs": 1798650900000,
+  "tee": "Colonial",
+  "course": { "tee": "III", "cr": 72.0, "slope": 130, "par": 70 },
+  "players": [
+    { "name": "Brian S Treger", "handicapIndex": 12.5, "courseHandicap": 16, "cart": "push", "club": "Colonial" },
+    { "name": "Stephen Draper", "handicapIndex": 10.2, "courseHandicap": 14, "cart": "push", "club": "Ridglea CC" },
+    { "name": "Michael R McCoy", "handicapIndex": 6.7, "courseHandicap": 10, "cart": "push", "club": "Colonial" },
+    { "name": "Kyle R Wright", "handicapIndex": 13.1, "courseHandicap": 17, "cart": "push", "club": "Colonial" }
+  ],
+  "lines": [
+    {
+      "kind": "moneyline",
+      "title": "Low net in the group",
+      "status": "open",
+      "result": null,
+      "outcomes": [
+        { "name": "Brian S Treger", "odds": "+330" },
+        { "name": "Stephen Draper", "odds": "+240" },
+        { "name": "Michael R McCoy", "odds": "+250" },
+        { "name": "Kyle R Wright", "odds": "+275" }
+      ]
+    },
+    {
+      "kind": "ou",
+      "title": "Best gross score",
+      "status": "open",
+      "result": null,
+      "line": 79.5,
+      "over": "+105",
+      "under": "-125"
+    },
+    {
+      "kind": "h2h",
+      "title": "Head to head, net: Brian S Treger vs Stephen Draper",
+      "status": "open",
+      "result": null,
+      "outcomes": [
+        { "name": "Brian S Treger", "odds": "+115" },
+        { "name": "Stephen Draper", "odds": "-135" }
+      ]
+    },
+    {
+      "kind": "ou",
+      "title": "Michael R McCoy net score",
+      "status": "open",
+      "result": null,
+      "player": "Michael R McCoy",
+      "line": 69.5,
+      "over": "-120",
+      "under": "+105"
+    }
+  ]
+}

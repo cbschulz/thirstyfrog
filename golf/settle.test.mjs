@@ -56,11 +56,11 @@ const live = S.board({
   self: { uid: 'd', name: 'Dee' }
 });
 const names = live.people.map(p => p.name + ':' + p.cash + '+' + p.openStake + '=' + p.net);
-if (names.join(',') !== 'Ada:115+0=15,Cam:90+10=0,Dee:100+0=0,Bea:75+0=-25') throw new Error('board ' + names.join(','));
+if (names.join(',') !== 'Ada:215+0=15,Cam:190+10=0,Dee:200+0=0,Bea:175+0=-25') throw new Error('board ' + names.join(','));
 if (!live.pending || live.payments.length !== 1 || live.payments[0].from !== 'Bea' || live.payments[0].amt !== 15) throw new Error('live pay ' + JSON.stringify(live.payments));
 const html = S.sectionsHTML(live, s => s);
 if (!html.includes('🥇') || !html.includes('🥈') || !html.includes('🥉') || !html.includes('+ $10 in open bets')) throw new Error('medals');
 if (!html.includes('+$15') || !html.includes('-$25') || !html.includes('Bea pays Ada $15')) throw new Error('owes ' + html);
 if (!html.includes('Cash on hand, plus open bets at cost (stakes still riding).')) throw new Error('lede');
-if (!html.includes('versus the $100 start')) throw new Error('start');
+if (!html.includes('versus the $200 start')) throw new Error('start');
 console.log('settle math ok', done.payments, names.join(','));

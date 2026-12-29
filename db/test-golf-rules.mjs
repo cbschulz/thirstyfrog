@@ -41,7 +41,9 @@ function alice() { return testEnv.authenticatedContext('alice', { email: 'alice@
 function bob() { return testEnv.authenticatedContext('bob', { email: 'bob@example.com' }).database(); }
 function admin() { return testEnv.authenticatedContext('admin1', { email: 'admin@example.com' }).database(); }
 
-const grant = (n) => ({ bal: 100, granted: true, n, createdAt: 1700000000000 });
+const grant = (n) => ({ bal: 200, granted: true, topup: true, n, createdAt: 1700000000000 });
+const oldGrant = (n, bal = 100) => ({ bal, granted: true, n, createdAt: 1700000000000 });
+const topped = (n, bal) => ({ bal, granted: true, topup: true, n, createdAt: 1700000000000 });
 
 function betUpdate(uid, name, bal, opts = {}) {
   return TG.buildBetUpdate({
@@ -84,7 +86,31 @@ await check('double-claim blocked', async () => {
 
 await check('inflated grant blocked', async () => {
   await seed();
-  await assertFails(alice().ref('golf_accounts/alice').set({ bal: 500, granted: true, n: 'Alice A', createdAt: 1 }));
+  await assertFails(alice().ref('golf_accounts/alice').set({ bal: 500, granted: true, topup: true, n: 'Alice A', createdAt: 1 }));
+  await assertFails(alice().ref('golf_accounts/alice').set({ bal: 100, granted: true, n: 'Alice A', createdAt: 1 }));
+  await assertFails(alice().ref('golf_accounts/alice').set({ bal: 200, granted: true, n: 'Alice A', createdAt: 1 }));
+});
+
+await check('one-time top-up for a prior 100 grant', async () => {
+  await seed(async (db) => { await db.ref('golf_accounts/alice').set(oldGrant('Alice A', 80)); });
+  await assertSucceeds(alice().ref('golf_accounts/alice').set(topped('Alice A', 180)));
+  await testEnv.withSecurityRulesDisabled(async (ctx) => {
+    const acct = (await ctx.database().ref('golf_accounts/alice').get()).val();
+    if (!acct || acct.bal !== 180 || acct.topup !== true) throw new Error('topup ' + JSON.stringify(acct));
+  });
+});
+
+await check('double top-up blocked', async () => {
+  await seed(async (db) => { await db.ref('golf_accounts/alice').set(topped('Alice A', 180)); });
+  await assertFails(alice().ref('golf_accounts/alice').set(topped('Alice A', 280)));
+  await assertFails(alice().ref('golf_accounts/alice').update({ bal: 280, topup: true }));
+});
+
+await check('top-up cannot skip the +100 or rewrite identity', async () => {
+  await seed(async (db) => { await db.ref('golf_accounts/alice').set(oldGrant('Alice A', 100)); });
+  await assertFails(alice().ref('golf_accounts/alice').set(topped('Alice A', 300)));
+  await assertFails(alice().ref('golf_accounts/alice').set({ bal: 200, granted: true, topup: true, n: 'Eve', createdAt: 1700000000000 }));
+  await assertFails(bob().ref('golf_accounts/alice').set(topped('Alice A', 200)));
 });
 
 await check('writing another user balance blocked', async () => {
@@ -100,23 +126,24 @@ await check('reading another user account blocked', async () => {
 
 await check('bet debits balance once', async () => {
   await seed(async (db) => { await db.ref('golf_accounts/alice').set(grant('Alice A')); });
-  await assertSucceeds(alice().ref().update(betUpdate('alice', 'Alice A', 100, { amount: 10, bid: 'bet00010' })));
+  await assertSucceeds(alice().ref().update(betUpdate('alice', 'Alice A', 200, { amount: 10, bid: 'bet00010' })));
   await testEnv.withSecurityRulesDisabled(async (ctx) => {
     const acct = (await ctx.database().ref('golf_accounts/alice').get()).val();
-    if (!acct || acct.bal !== 90) throw new Error('balance ' + JSON.stringify(acct));
+    if (!acct || acct.bal !== 190) throw new Error('balance ' + JSON.stringify(acct));
   });
 });
 
 await check('overspend blocked', async () => {
   await seed(async (db) => { await db.ref('golf_accounts/alice').set(grant('Alice A')); });
-  await assertFails(alice().ref().update(betUpdate('alice', 'Alice A', 100, { amount: 101, bid: 'bet00101' })));
-  await assertFails(alice().ref().update(betUpdate('alice', 'Alice A', 100, { amount: 150, bid: 'bet00150' })));
+  await assertFails(alice().ref().update(betUpdate('alice', 'Alice A', 200, { amount: 201, bid: 'bet00201' })));
+  await assertFails(alice().ref().update(betUpdate('alice', 'Alice A', 200, { amount: 250, bid: 'bet00250' })));
+  await assertSucceeds(alice().ref().update(betUpdate('alice', 'Alice A', 200, { amount: 200, bid: 'bet00200' })));
 });
 
 await check('bet after lock blocked', async () => {
   await seed(async (db) => { await db.ref('golf_accounts/alice').set(grant('Alice A')); });
-  await assertFails(alice().ref().update(betUpdate('alice', 'Alice A', 100, { gid: 'glock', bid: 'bet0lock' })));
-  await assertFails(alice().ref().update(betUpdate('alice', 'Alice A', 100, { gid: 'gclosed', bid: 'bet0shut' })));
+  await assertFails(alice().ref().update(betUpdate('alice', 'Alice A', 200, { gid: 'glock', bid: 'bet0lock' })));
+  await assertFails(alice().ref().update(betUpdate('alice', 'Alice A', 200, { gid: 'gclosed', bid: 'bet0shut' })));
 });
 
 await check('non-admin settle blocked', async () => {
@@ -154,7 +181,8 @@ await check('anon name and colonial unlock', async () => {
   await assertFails(a.ref('golf_members/colonial/anon1').set('wrong-pass'));
   await assertSucceeds(a.ref('golf_members/colonial/anon1').set('test-pass'));
   await assertFails(a.ref('golf_members/colonial/bob').set('test-pass'));
-  await assertFails(a.ref('golf_accounts/anon1').set({ bal: 1000, granted: true, n: 'Ada Chen', createdAt: 1 }));
+  await assertFails(a.ref('golf_accounts/anon1').set({ bal: 1000, granted: true, topup: true, n: 'Ada Chen', createdAt: 1 }));
+  await assertSucceeds(a.ref('golf_accounts/anon1').set({ bal: 200, granted: true, topup: true, n: 'Ada Chen', createdAt: 1 }));
   await assertFails(a.ref('golf_accounts/anon1/bal').set(500));
   await assertFails(a.ref('golf_accounts/alice/bal').set(0));
 });
@@ -167,7 +195,7 @@ await check('email account cannot use a blank email', async () => {
 
 await check('activity hides private fields', async () => {
   await seed(async (db) => { await db.ref('golf_accounts/alice').set(grant('Alice A')); });
-  const updates = betUpdate('alice', 'Alice A', 100, { amount: 5, bid: 'bet00005' });
+  const updates = betUpdate('alice', 'Alice A', 200, { amount: 5, bid: 'bet00005' });
   updates['golf_activity/colonial/2026-11-02/g1/bet00005'].uid = 'alice';
   await assertFails(alice().ref().update(updates));
 });
