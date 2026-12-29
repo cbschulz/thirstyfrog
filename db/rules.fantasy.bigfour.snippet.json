@@ -81,7 +81,7 @@
     "bigfour": {
       "2026-wk17": {
         ".read": "auth != null",
-        ".write": "auth != null",
+        ".write": "auth != null && now >= 1799125200000",
         ".validate": "newData.hasChildren(['teams','players','n','uid','t'])",
         "n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40" },
         "uid": { ".validate": "newData.isString() && newData.val() === auth.uid" },
@@ -106,7 +106,7 @@
       "2026-wk17": {
         ".read": "auth != null",
         "$line": {
-          ".write": "auth != null && $line.matches(/^(1[0-8]|[0-9])$/)",
+          ".write": "auth != null && now >= 1799125200000 && $line.matches(/^(1[0-8]|[0-9])$/)",
           ".validate": "newData.hasChildren(['result','n','t'])",
           "result": { ".validate": "newData.isString() || (newData.hasChild('push') && newData.child('push').val() === true) || newData.hasChild('winners')" },
           "n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40" },

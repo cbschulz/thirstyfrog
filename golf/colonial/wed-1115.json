@@ -144,7 +144,7 @@
       "kind": "yn",
       "section": "Top 2 Finish (Net)",
       "title": "Top 2 finish, net: Brian S Treger",
-      "status": "open",
+      "status": "closed",
       "result": null,
       "player": "Brian S Treger",
       "outcomes": [
@@ -157,13 +157,14 @@
           "odds": "-155"
         }
       ],
-      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9.",
+      "retired": true
     },
     {
       "kind": "yn",
       "section": "Top 2 Finish (Net)",
       "title": "Top 2 finish, net: Stephen Draper",
-      "status": "open",
+      "status": "closed",
       "result": null,
       "player": "Stephen Draper",
       "outcomes": [
@@ -176,13 +177,14 @@
           "odds": "-120"
         }
       ],
-      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9.",
+      "retired": true
     },
     {
       "kind": "yn",
       "section": "Top 2 Finish (Net)",
       "title": "Top 2 finish, net: Michael R McCoy",
-      "status": "open",
+      "status": "closed",
       "result": null,
       "player": "Michael R McCoy",
       "outcomes": [
@@ -195,13 +197,14 @@
           "odds": "-125"
         }
       ],
-      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9.",
+      "retired": true
     },
     {
       "kind": "yn",
       "section": "Top 2 Finish (Net)",
       "title": "Top 2 finish, net: Kyle R Wright",
-      "status": "open",
+      "status": "closed",
       "result": null,
       "player": "Kyle R Wright",
       "outcomes": [
@@ -214,7 +217,8 @@
           "odds": "-140"
         }
       ],
-      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9."
+      "rules": "Settled from entered gross front 9 and gross back 9. 18-hole gross is F9 + B9. Net is gross minus course handicap (Treger 16, Draper 14, McCoy 10, Wright 17). Front and back 9 net split the course handicap evenly by side, with the odd stroke on the front 9.",
+      "retired": true
     },
     {
       "kind": "h2h",

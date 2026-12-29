@@ -67,7 +67,7 @@ await check('locked market and overspend blocked', async () => {
 
 await check('signed-in player can save points and override', async () => {
   await seed();
-  await assertSucceeds(alice().ref('fantasy_scores/bigfour/2026-wk17').set({
+  await assertFails(alice().ref('fantasy_scores/bigfour/2026-wk17').set({
     teams: { dave: 140.2, legal: 110.1 },
     players: { bijan: { pts: 18.4, dnp: false } },
     n: 'Alice A', uid: 'alice', t: Date.now()
@@ -75,7 +75,7 @@ await check('signed-in player can save points and override', async () => {
   await assertFails(bob().ref('fantasy_scores/bigfour/2026-wk17').set({
     teams: { dave: 1 }, players: {}, n: 'Bob B', uid: 'alice', t: Date.now()
   }));
-  await assertSucceeds(alice().ref('fantasy_overrides/bigfour/2026-wk17/0').set({ result: 'o1', n: 'Alice A', t: Date.now() }));
+  await assertFails(alice().ref('fantasy_overrides/bigfour/2026-wk17/0').set({ result: 'o1', n: 'Alice A', t: Date.now() }));
   await assertFails(testEnv.unauthenticatedContext().database().ref('fantasy_scores/bigfour/2026-wk17').set({
     teams: {}, players: {}, n: 'Eve', uid: 'eve', t: Date.now()
   }));

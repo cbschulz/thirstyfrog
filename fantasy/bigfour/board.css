@@ -18,6 +18,30 @@
 .mk .mhead b{font-size:16px;font-weight:700}
 .mk .mhead span,.mk .lockline{color:#8d8d8d;font-size:12px}
 .mk .pga h2{margin:22px 0 4px;font-size:22px}
+.mk .standings .lb div,
+.mk .standings .ow div{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  padding:9px 0;
+  border-top:1px solid #f0f0f0;
+  font-size:14px;
+}
+.mk .standings .lb div:first-child,
+.mk .standings .ow div:first-child{border-top:0}
+.mk .standings .lb small{color:#8d8d8d;font-size:12px}
+.mk .standings .lb div span:last-child,
+.mk .standings .ow div span:last-child{text-align:right}
+.mk .trendlead,.mk .trendnone{margin:6px 0 4px;font-size:12px;font-weight:700;color:#0c8f4e}
+.mk .trendnone{color:#8d8d8d;font-weight:600}
+.mk .trendrow{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:6px;align-items:center;margin:3px 0;font-size:12px;color:#444}
+.mk .trendrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk .trendrow i{display:block;height:4px;background:#eee;border-radius:4px;overflow:hidden}
+.mk .trendrow i b{display:block;height:100%;background:#0d9f6e}
+.mk .trendrow em{font-style:normal;color:#666;white-space:nowrap}
+.mk .oddsline{margin:2px 0 6px;font-size:13px;font-weight:700;color:#333}
+.mk .orow{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 .mk .resline{margin:4px 0;color:#0c8f4e;font-weight:700;font-size:13px}
 .mk .scorebox{margin:16px 0;padding-top:4px}
 .mk .scorerow{

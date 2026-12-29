@@ -30,8 +30,8 @@ if (line('Best gross score').result !== 'over') throw new Error('best gross');
 if (line('Michael R McCoy net score').result !== 'over') throw new Error('mccoy net');
 if (line('Head to head, net: Brian S Treger vs Stephen Draper').result !== 'o1') throw new Error('h2h td');
 if (line('Head to head, net: Michael R McCoy vs Kyle R Wright').result !== 'o0') throw new Error('h2h mw');
-if (line('Top 2 finish, net: Michael R McCoy').result !== 'o0') throw new Error('top2 mccoy');
-if (line('Top 2 finish, net: Kyle R Wright').result !== 'o1') throw new Error('top2 wright');
+if (!line('Top 2 finish, net: Michael R McCoy').retired || line('Top 2 finish, net: Michael R McCoy').result) throw new Error('top2 retired');
+if (!line('Top 2 finish, net: Kyle R Wright').retired || line('Top 2 finish, net: Kyle R Wright').auto) throw new Error('top2 retired wright');
 if (line('Brian S Treger gross score').result !== 'over') throw new Error('treger gross');
 if (!line('Front 9 leader, net').result.deadheat || line('Front 9 leader, net').result.winners.join(',') !== 'o1,o2') throw new Error('f9 ' + JSON.stringify(line('Front 9 leader, net').result));
 
