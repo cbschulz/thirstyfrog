@@ -77,6 +77,41 @@
       }
     }
   },
+  "fantasy_prices": {
+    "bigfour": {
+      "2026-wk17": {
+        ".read": "auth != null",
+        "$line": {
+          "$side": {
+            ".write": "auth != null && $line.matches(/^(1[0-8]|[0-9])$/) && $side.matches(/^[a-z0-9]{1,8}$/)",
+            ".validate": "newData.hasChildren(['c','t'])",
+            "c": { ".validate": "newData.isNumber() && newData.val() >= 8 && newData.val() <= 92 && newData.val() % 1 === 0" },
+            "t": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  },
+  "fantasy_linehist": {
+    "bigfour": {
+      "2026-wk17": {
+        ".read": "auth != null",
+        "$line": {
+          "$side": {
+            "$hid": {
+              ".write": "auth != null && !data.exists() && $line.matches(/^(1[0-8]|[0-9])$/) && $side.matches(/^[a-z0-9]{1,8}$/)",
+              ".validate": "newData.hasChildren(['c','t','src'])",
+              "c": { ".validate": "newData.isNumber() && newData.val() >= 8 && newData.val() <= 92" },
+              "t": { ".validate": "newData.isNumber()" },
+              "src": { ".validate": "newData.isString() && newData.val().matches(/^(open|move)$/)" },
+              "$other": { ".validate": false }
+            }
+          }
+        }
+      }
+    }
+  },
   "fantasy_scores": {
     "bigfour": {
       "2026-wk17": {
