@@ -216,10 +216,21 @@ await check('line 15 bet and score entry', async () => {
 await check('member can write live line and history', async () => {
   await seed();
   await assertSucceeds(alice().ref('golf_prices/colonial/2026-11-02/g1/0/now/o0').set({ c: 36, t: Date.now() }));
+  await assertSucceeds(alice().ref('golf_prices/colonial/2026-11-02/g1/0/now/o1').set({ c: 6, t: Date.now() }));
   await assertSucceeds(alice().ref('golf_prices/colonial/2026-11-02/g1/0/hist/o0/open').set({ c: 36, t: Date.now(), src: 'open' }));
   await assertFails(alice().ref('golf_prices/colonial/2026-11-02/g1/0/hist/o0/open').set({ c: 40, t: Date.now(), src: 'move' }));
-  await assertFails(alice().ref('golf_prices/colonial/2026-11-02/g1/0/now/o0').set({ c: 99, t: Date.now() }));
+  await assertFails(alice().ref('golf_prices/colonial/2026-11-02/g1/0/now/o0').set({ c: 100, t: Date.now() }));
   await assertFails(testEnv.authenticatedContext('stranger', { email: 's@example.com' }).database().ref('golf_prices/colonial/2026-11-02/g1/0/now/o0').set({ c: 36, t: Date.now() }));
+});
+
+await check('member can read the whole group price book', async () => {
+  await seed(async (db) => {
+    await db.ref('golf_prices/colonial/2026-11-02/g1/0/now/o0').set({ c: 36, t: 1 });
+    await db.ref('golf_prices/colonial/2026-11-02/g1/1/now/over').set({ c: 49, t: 1 });
+  });
+  await assertSucceeds(alice().ref('golf_prices/colonial/2026-11-02/g1').get());
+  await assertFails(testEnv.authenticatedContext('stranger', { email: 's@example.com' }).database().ref('golf_prices/colonial/2026-11-02/g1').get());
+  await assertFails(testEnv.unauthenticatedContext().database().ref('golf_prices/colonial/2026-11-02/g1').get());
 });
 
 await check('activity hides private fields', async () => {

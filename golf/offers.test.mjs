@@ -55,4 +55,26 @@ const live = L.openingSides(h2h).map((s, i) => Object.assign({}, s, { cents: mov
 const back = L.move(live, { a: { line: '2', side: 'o0', a: 20 }, b: { line: '2', side: 'o1', a: 20 } }, 2);
 if (back[0].cents !== L.openingSides(h2h)[0].cents) throw new Error('colonial equal handle should return to open');
 
+const lowNet = colonial.lines[0];
+const openNet = L.openingSides(lowNet);
+const proportional = {};
+openNet.forEach((s, i) => { proportional['b' + i] = { line: '0', side: s.id, a: s.openCents }; });
+const stayed = L.move(openNet, proportional, 0);
+if (!stayed.every((s, i) => s.cents === openNet[i].cents && s.odds === openNet[i].odds)) {
+  throw new Error('proportional handle should stay at open ' + JSON.stringify(stayed));
+}
+
+const chart = L.compactChart([
+  { color: '#3DDC97', label: 'Treger', current: 26, points: [{ t: 1, c: 23 }, { t: 2, c: 26 }] },
+  { color: '#FFB020', label: 'Draper', current: 29, points: [{ t: 1, c: 29 }, { t: 2, c: 29 }] }
+]);
+const ys = [...chart.matchAll(/[ML][\d.]+ ([\d.]+)/g)].map(m => Number(m[1]));
+if (!(Math.max(...ys) - Math.min(...ys) > 20)) throw new Error('compact chart y-range too flat ' + ys.join(','));
+if (L.colorFor('Brian S Treger', 0, 'dark') !== '#3DDC97') throw new Error('colonial chart color');
+if (L.colorFor('Stephen Draper', 1, 'dark') === L.colorFor('Brian S Treger', 0, 'dark')) throw new Error('colonial colors not distinct');
+
+const snippet = JSON.parse(readFileSync(new URL('../db/rules.golf.colonial.lines.snippet.json', import.meta.url), 'utf8'));
+const groupRead = snippet.golf_prices.$club.$date.$gid['.read'] || '';
+if (!/golf_members/.test(groupRead) || !/admins/.test(groupRead)) throw new Error('snippet missing group price read');
+
 console.log('offers ok', fantasy.lines.length, colonial.lines.filter(l => !l.retired).length);
