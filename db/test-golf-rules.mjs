@@ -202,6 +202,10 @@ await check('line 15 bet and score entry', async () => {
   await assertSucceeds(alice().ref().update(betUpdate('alice', 'Alice A', 200, { amount: 5, bid: 'bet00015', line: '15', title: 'Back 9 leader, net' })));
   await assertFails(alice().ref().update(betUpdate('alice', 'Alice A', 190, { amount: 5, bid: 'bet00016', line: '16', title: 'Too far' })));
   const score = { f9: 41, b9: 42, n: 'Alice A', uid: 'alice', t: Date.now() };
+  await assertFails(alice().ref('golf_scores/colonial/2026-11-02/g1/mccoy').set(score));
+  await testEnv.withSecurityRulesDisabled(async (ctx) => {
+    await ctx.database().ref('golf/colonial/sheets/2026-11-02/groups/g1/teeTimeMs').set(Date.now() - 1000);
+  });
   await assertSucceeds(alice().ref('golf_scores/colonial/2026-11-02/g1/mccoy').set(score));
   await assertFails(bob().ref('golf_scores/colonial/2026-11-02/g1/mccoy').set({ ...score, uid: 'alice' }));
   await assertSucceeds(bob().ref('golf_scores/colonial/2026-11-02/g1/mccoy').set({ f9: 40, b9: 41, n: 'Bob B', uid: 'bob', t: Date.now() }));
