@@ -70,49 +70,92 @@
     if (!(share > 0)) return 0;
     return Math.floor(Math.floor(a * 100 / p) * share);
   }
+  function betsOn(bets, lineIndex) {
+    return Object.keys(bets || {}).map(function (id) { return Object.assign({ id: id }, bets[id]); }).filter(function (b) {
+      return b && String(b.line) === String(lineIndex) && Math.floor(+b.a || 0) > 0;
+    });
+  }
+  function actionSides(rows) {
+    var seen = {};
+    rows.forEach(function (b) { seen[b.side] = true; });
+    return Object.keys(seen);
+  }
+  /* Same no-house rules as Death Match: one-sided markets refund, winners are paid from losing stakes. */
+  function settleMarket(line, bets, lineIndex) {
+    var rows = betsOn(bets, lineIndex);
+    var status = String(line && line.status || '').toLowerCase();
+    if (status !== 'settled' || !line.result) return { state: 'open', rows: rows };
+    if (typeof line.result === 'object' && line.result.push) {
+      return { state: 'refund', reason: 'push', rows: rows, pay: rows.map(function (b) { return { id: b.id, uid: b.uid, paid: Math.floor(+b.a || 0) }; }) };
+    }
+    if (actionSides(rows).length < 2) {
+      return { state: 'refund', reason: 'one-sided', rows: rows, pay: rows.map(function (b) { return { id: b.id, uid: b.uid, paid: Math.floor(+b.a || 0) }; }) };
+    }
+    var winners = [], losers = [];
+    rows.forEach(function (b) {
+      var share = winShare(line, b.side, b.label);
+      var stake = Math.floor(+b.a || 0);
+      var px = Math.floor(Number(b.px));
+      var profit = px >= 1 && px <= 99 ? Math.floor(stake * 100 / px) - stake : 0;
+      if (share > 0) winners.push({ bet: b, stake: stake, profit: profit * share });
+      else losers.push({ bet: b, stake: stake });
+    });
+    var pool = losers.reduce(function (n, r) { return n + r.stake; }, 0);
+    var owed = winners.reduce(function (n, r) { return n + r.profit; }, 0);
+    var pay = [];
+    if (!(owed > 0) || pool >= owed) {
+      winners.forEach(function (r) { pay.push({ id: r.bet.id, uid: r.bet.uid, paid: r.stake + r.profit }); });
+      var left = pool - owed;
+      var lost = losers.reduce(function (n, r) { return n + r.stake; }, 0) || 1;
+      losers.forEach(function (r) { pay.push({ id: r.bet.id, uid: r.bet.uid, paid: left * r.stake / lost }); });
+    } else {
+      winners.forEach(function (r) { pay.push({ id: r.bet.id, uid: r.bet.uid, paid: r.stake + r.profit * pool / owed }); });
+      losers.forEach(function (r) { pay.push({ id: r.bet.id, uid: r.bet.uid, paid: 0 }); });
+    }
+    return { state: 'settled', rows: rows, pay: pay, pool: pool, owed: owed };
+  }
   function walk(raw) {
     var groups = raw && raw.groups || {};
     var people = {};
     var pending = false;
+    function person(uid, name) {
+      if (!people[uid]) people[uid] = { uid: uid, name: name || 'Member', net: 0, open: [], cash: 200, openStake: 0 };
+      if (name && name !== 'Member') people[uid].name = name;
+      return people[uid];
+    }
     Object.keys(groups).forEach(function (gid) {
       var g = groups[gid] || {};
       var lines = linesOf(g);
       var bets = (raw.bets && raw.bets[gid]) || {};
       var act = (raw.activity && raw.activity[gid]) || {};
+      var markets = lines.map(function (line, i) { return settleMarket(line, bets, i); });
       Object.keys(bets).forEach(function (bid) {
         var b = bets[bid];
         if (!b) return;
         var uid = b.uid || bid;
         var info = act[bid] || {};
-        var name = info.n || b.n || 'Member';
-        if (!people[uid]) people[uid] = { uid: uid, name: name, net: 0, open: [], cash: 200, openStake: 0 };
-        if (name && name !== 'Member') people[uid].name = name;
-        var line = lines[Number(b.line)] || {};
+        var p = person(uid, info.n || b.n || 'Member');
+        var lineIndex = Number(b.line);
+        var line = lines[lineIndex] || {};
         var title = info.title || line.title || 'Market';
         var label = info.label || b.label || b.side || '';
         var stake = Math.floor(+b.a || 0);
         if (!(stake > 0)) return;
-        var status = String(line.status || '').toLowerCase();
-        var won = b.st === 'won' ? 1 : b.st === 'lost' ? 0 : null;
-        var push = line.result && typeof line.result === 'object' && line.result.push;
-        if (won === null && status === 'settled' && push) won = 'push';
-        if (won === null && status === 'settled') won = winShare(line, b.side, label);
-        people[uid].cash -= stake;
-        if (won === null) {
+        p.cash -= stake;
+        var market = markets[lineIndex] || { state: 'open' };
+        var hit = (market.pay || []).find(function (x) { return x.id === bid; });
+        if (!hit) {
           pending = true;
-          people[uid].openStake += stake;
-          people[uid].open.push({ title: title, label: label, a: stake });
+          p.openStake += stake;
+          p.open.push({ title: title, label: label, a: stake });
           return;
         }
-        var paid = won === 'push' ? stake : totalReturn(b.a, b.px, won);
-        people[uid].cash += paid;
-        people[uid].net += paid - stake;
+        p.cash += hit.paid;
+        p.net += hit.paid - stake;
       });
     });
     var self = raw && raw.self;
-    if (self && self.uid && !people[self.uid]) {
-      people[self.uid] = { uid: self.uid, name: self.name || 'Member', net: 0, open: [], cash: 200, openStake: 0 };
-    }
+    if (self && self.uid && !people[self.uid]) person(self.uid, self.name || 'Member');
     return { people: people, pending: pending };
   }
   function summarize(raw) {
@@ -169,4 +212,5 @@
   G.board = board;
   G.money = money;
   G.sectionsHTML = sectionsHTML;
+  G.settleMarket = settleMarket;
 })(typeof window !== 'undefined' ? (window.ToriiSettle = window.ToriiSettle || {}) : (globalThis.ToriiSettle = globalThis.ToriiSettle || {}));
