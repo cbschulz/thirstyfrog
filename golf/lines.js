@@ -142,6 +142,7 @@
     if (/Legal Limit/i.test(t) || /Draper/i.test(t)) return dark ? '#FFB020' : '#c45c26';
     if (/Highview/i.test(t) || /McCoy/i.test(t)) return dark ? '#6EA8FF' : '#2f5fbf';
     if (/Tulsa/i.test(t) || /Wright/i.test(t) || /^Under/i.test(t)) return dark ? '#FF6B7A' : '#b42318';
+    if (/Todd/i.test(t)) return dark ? '#C084FC' : '#7b4de0';
     if (/Field/i.test(t)) return dark ? '#E8E0C8' : '#666';
     var bright = ['#3DDC97', '#FFB020', '#6EA8FF', '#FF6B7A', '#C084FC', '#2DD4BF'];
     return (dark ? bright : COLORS)[idx % COLORS.length];
