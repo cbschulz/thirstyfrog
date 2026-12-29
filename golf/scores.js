@@ -138,6 +138,7 @@
     var lines = linesOf(group).map(function (line, i) {
       var copy = Object.assign({}, line);
       var over = overrides && (overrides[String(i)] || overrides[i]);
+      if (line && line.retired) return copy;
       if (over && over.result != null && over.result !== '') {
         copy.status = 'settled';
         copy.result = over.result;

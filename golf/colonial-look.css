@@ -283,6 +283,15 @@ body.tf .lb div span:last-child,
 body.tf .ow div span:last-child{text-align:right}
 body.tf .ow .settleup{display:block;padding-top:12px}
 body.tf a{color:#c9a86a}
+body.tf .trendlead,body.tf .trendnone{margin:6px 0 4px;font-size:12px;font-weight:700;color:#e6cf9b}
+body.tf .trendnone{color:#8d8a83;font-weight:600}
+body.tf .trendrow{display:grid;grid-template-columns:minmax(0,1fr) 64px auto;gap:6px;align-items:center;margin:3px 0;font-size:12px;color:#c9c3b6}
+body.tf .trendrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.tf .trendrow i{display:block;height:4px;background:#2a2a30;border-radius:4px;overflow:hidden}
+body.tf .trendrow i b{display:block;height:100%;background:#c9a86a}
+body.tf .trendrow em{font-style:normal;color:#8d8a83;white-space:nowrap}
+body.tf .oddsline{margin:2px 0 6px;font-size:13px;font-weight:700;color:#e6cf9b}
+body.tf .orow{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 body.tf .pga{margin:18px 0 8px}
 body.tf .pga h2,body.tf .scorebox h2{margin:0 0 8px}
 body.tf .msec{background:#16161a;border:1px solid rgba(201,168,106,.18);border-radius:12px;padding:10px 12px 4px;margin:0 0 10px}
