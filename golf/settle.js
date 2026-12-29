@@ -8,19 +8,36 @@
     if (p < 1 || p > 99) return 0;
     return Math.floor(a * 100 / p) - a;
   }
-  function sideWins(line, sideId, sideLabel) {
+  function resultBits(line) {
     var r = line && line.result;
-    if (r == null || r === '') return null;
+    if (r == null || r === '') return [];
     var bits = [];
     if (typeof r === 'string' || typeof r === 'number') bits.push(r);
-    else if (typeof r === 'object') bits.push(r.side, r.id, r.outcome, r.label, r.name, r.player);
-    var want = bits.filter(function (x) { return x != null && x !== ''; }).map(function (x) { return String(x).trim().toLowerCase(); });
+    else if (typeof r === 'object') {
+      bits.push(r.side, r.id, r.outcome, r.label, r.name, r.player);
+      var many = r.winners || r.deadheat;
+      if (Array.isArray(many)) many.forEach(function (x) { bits.push(x); });
+    }
+    return bits.filter(function (x) { return x != null && x !== '' && x !== true; }).map(function (x) { return String(x).trim().toLowerCase(); });
+  }
+  function sideWins(line, sideId, sideLabel) {
+    var want = resultBits(line);
     if (!want.length) return null;
     var id = String(sideId || '').toLowerCase();
     var label = String(sideLabel || '').toLowerCase();
     var hit = false;
     want.forEach(function (w) { if (w === id || (label && w === label)) hit = true; });
     return hit;
+  }
+  function winShare(line, sideId, sideLabel) {
+    var won = sideWins(line, sideId, sideLabel);
+    if (won == null) return null;
+    if (!won) return 0;
+    var r = line && line.result;
+    var many = r && typeof r === 'object' ? (r.winners || (Array.isArray(r.deadheat) ? r.deadheat : null)) : null;
+    var n = Array.isArray(many) ? many.filter(Boolean).length : 1;
+    if (n < 1) n = 1;
+    return 1 / n;
   }
   function linesOf(g) {
     var raw = g && g.lines;
@@ -49,7 +66,9 @@
     if (!(a > 0) || !won) return 0;
     var p = Math.floor(Number(cents));
     if (p < 1 || p > 99) return 0;
-    return Math.floor(a * 100 / p);
+    var share = won === true ? 1 : Number(won);
+    if (!(share > 0)) return 0;
+    return Math.floor(Math.floor(a * 100 / p) * share);
   }
   function walk(raw) {
     var groups = raw && raw.groups || {};
@@ -74,8 +93,10 @@
         var stake = Math.floor(+b.a || 0);
         if (!(stake > 0)) return;
         var status = String(line.status || '').toLowerCase();
-        var won = b.st === 'won' ? true : b.st === 'lost' ? false : null;
-        if (won === null && status === 'settled') won = sideWins(line, b.side, label);
+        var won = b.st === 'won' ? 1 : b.st === 'lost' ? 0 : null;
+        var push = line.result && typeof line.result === 'object' && line.result.push;
+        if (won === null && status === 'settled' && push) won = 'push';
+        if (won === null && status === 'settled') won = winShare(line, b.side, label);
         people[uid].cash -= stake;
         if (won === null) {
           pending = true;
@@ -83,8 +104,9 @@
           people[uid].open.push({ title: title, label: label, a: stake });
           return;
         }
-        people[uid].cash += totalReturn(b.a, b.px, won);
-        people[uid].net += profit(b.a, b.px, won);
+        var paid = won === 'push' ? stake : totalReturn(b.a, b.px, won);
+        people[uid].cash += paid;
+        people[uid].net += paid - stake;
       });
     });
     var self = raw && raw.self;
@@ -141,6 +163,7 @@
   }
   G.profit = profit;
   G.sideWins = sideWins;
+  G.winShare = winShare;
   G.payments = payments;
   G.summarize = summarize;
   G.board = board;
