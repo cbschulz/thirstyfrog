@@ -19,7 +19,7 @@
     if (!bar) return;
     if (!s || !s.signedIn) {
       bar.className = 'acctbar out';
-      bar.innerHTML = '<a href="#gate">Enter your name to get 100 free tokens</a>';
+      bar.innerHTML = '<a href="#gate">Enter your name to get 200 free tokens</a>';
       return;
     }
     var n = s.open === 1 ? '1 open bet' : s.open + ' open bets';

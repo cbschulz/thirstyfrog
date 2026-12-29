@@ -3,7 +3,7 @@
   var held = Promise.resolve();
   function hold() { return held; }
   function nameHTML() {
-    return '<p class="kicker">Members</p><h2>Your name</h2><p class="muted">Enter your name once on this device. The first visit grants 100 Torii tokens, play money with no cash value.</p><label>Your name<input id="nm" maxlength="40" placeholder="Your name" autocomplete="name"></label><button type="button" id="nmgo">Enter</button><p class="muted"><a href="#" id="emailgo">Sign in with email</a></p><p id="m" class="err"></p>';
+    return '<p class="kicker">Members</p><h2>Your name</h2><p class="muted">Enter your name once on this device. The first visit grants 200 Torii tokens, play money with no cash value.</p><label>Your name<input id="nm" maxlength="40" placeholder="Your name" autocomplete="name"></label><button type="button" id="nmgo">Enter</button><p class="muted"><a href="#" id="emailgo">Sign in with email</a></p><p id="m" class="err"></p>';
   }
   function emailHTML() {
     return '<p class="kicker">Members</p><h2>Sign in with email</h2><p class="muted">For an existing Torii account.</p><label>Email<input id="em" type="email" placeholder="Email" autocomplete="email"></label><label>Password<input id="pw" type="password" placeholder="Password" autocomplete="current-password"></label><button type="button" id="emgo">Sign in</button><p class="muted"><a href="#" id="namego">Use your name instead</a></p><p id="m" class="err"></p>';
