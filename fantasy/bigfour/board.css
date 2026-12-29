@@ -44,18 +44,25 @@
 .mk .ranges{display:flex;gap:4px}
 .mk .ranges button{border:0;background:transparent;color:#999;font:700 12px Inter,sans-serif;padding:6px}
 .mk .ranges button.on{color:#111}
-.mk .markets h2{margin:8px 0 2px;font-size:22px}
-.mk .mrow{background:#fff;border:1px solid #e6e6e6;border-radius:12px;padding:10px;margin:0 0 10px}
-.mk .msec .slip{margin-top:4px}
-.mk .mwho{display:flex;gap:8px;align-items:flex-start}
-.mk .mwho b{font-size:15px}
-.mk .pills{display:flex;gap:8px;margin-top:8px}
-.mk .pillbtn{flex:1;border-radius:999px;background:#fff;padding:6px 8px;font:700 12px Inter,sans-serif;cursor:pointer}
-.mk .pillbtn.yes{border:1.5px solid #0d9f6e;color:#0d9f6e}
-.mk .pillbtn.no{border:1.5px solid #c2413b;color:#c2413b}
-.mk .pillbtn b{display:block;font-size:16px}
-.mk .pillbtn small{display:block;font-weight:600;opacity:.8}
-.mk .pillbtn.sel{background:#f4f4f4}
+.mk .markets h2{margin:14px 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#666}
+.mk .jumpchips{position:sticky;top:0;z-index:20;display:flex;gap:8px;padding:8px 0;background:#fff}
+.mk .band,.mk .markets{scroll-margin-top:52px}
+.mk .jumpchips a{flex:1;text-align:center;text-decoration:none;border:1px solid #e4e4e4;border-radius:999px;padding:8px 6px;color:#222;font:700 12px Inter,sans-serif}
+.mk .minichart{margin:8px 0 4px}
+.mk .minichart svg{display:block;width:100%;height:72px}
+.mk .minilegend{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;font-size:11px;font-weight:700}
+.mk .minilegend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:4px}
+.mk .moves{display:flex;flex-wrap:wrap;gap:6px 10px;margin:4px 0 8px;font-size:11px;color:#666}
+.mk .picks{display:flex;gap:8px}
+.mk .pickbtn{flex:1;border:1.5px solid #0d9f6e;border-radius:12px;background:#fff;padding:8px 6px;color:#0d9f6e;font:700 13px Inter,sans-serif;cursor:pointer}
+.mk .pickbtn b{display:block;font-size:14px}
+.mk .pickbtn small{display:block;font-weight:600;opacity:.75}
+.mk .pickbtn.sel,.mk .pickrow.sel{background:#eef8f3}
+.mk .plist{display:grid;gap:6px}
+.mk .pickrow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:1px solid #e6e6e6;border-radius:10px;background:#fff;padding:8px 10px;text-align:left;cursor:pointer;font:600 13px Inter,sans-serif}
+.mk .pickrow small{display:block;color:#777;font-weight:600;font-size:11px}
+.mk .pickrow b{text-align:right;color:#0d9f6e}
+.mk .msec .slip{margin-top:8px}
 .mk .mhead{
   display:flex;
   justify-content:space-between;
