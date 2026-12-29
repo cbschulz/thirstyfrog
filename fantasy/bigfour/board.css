@@ -46,6 +46,7 @@
 .mk .ranges button.on{color:#111}
 .mk .markets h2{margin:8px 0 2px;font-size:22px}
 .mk .mrow{background:#fff;border:1px solid #e6e6e6;border-radius:12px;padding:10px;margin:0 0 10px}
+.mk .msec .slip{margin-top:4px}
 .mk .mwho{display:flex;gap:8px;align-items:flex-start}
 .mk .mwho b{font-size:15px}
 .mk .pills{display:flex;gap:8px;margin-top:8px}
