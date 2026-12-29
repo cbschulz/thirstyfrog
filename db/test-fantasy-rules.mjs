@@ -76,6 +76,10 @@ await check('signed-in player can save points and override', async () => {
     teams: { dave: 1 }, players: {}, n: 'Bob B', uid: 'alice', t: Date.now()
   }));
   await assertFails(alice().ref('fantasy_overrides/bigfour/2026-wk17/0').set({ result: 'o1', n: 'Alice A', t: Date.now() }));
+  await assertSucceeds(alice().ref('fantasy_prices/bigfour/2026-wk17/0/o0').set({ c: 74, t: Date.now() }));
+  await assertSucceeds(alice().ref('fantasy_linehist/bigfour/2026-wk17/0/o0/open').set({ c: 74, t: Date.now(), src: 'open' }));
+  await assertFails(alice().ref('fantasy_linehist/bigfour/2026-wk17/0/o0/open').set({ c: 70, t: Date.now(), src: 'move' }));
+  await assertFails(alice().ref('fantasy_prices/bigfour/2026-wk17/0/o0').set({ c: 99, t: Date.now() }));
   await assertFails(testEnv.unauthenticatedContext().database().ref('fantasy_scores/bigfour/2026-wk17').set({
     teams: {}, players: {}, n: 'Eve', uid: 'eve', t: Date.now()
   }));
