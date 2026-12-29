@@ -6,19 +6,40 @@
     if (p >= 50) return '-' + Math.round(p * 100 / (100 - p));
     return '+' + Math.round((100 - p) * 100 / p);
   }
+  function openCentsOf(side) {
+    if (side && side.openCents != null && Number.isFinite(+side.openCents)) return Math.round(+side.openCents);
+    return side && Number.isFinite(+side.cents) ? Math.round(+side.cents) : 50;
+  }
+  function atOpening(side) {
+    if (!side) return true;
+    var openC = openCentsOf(side);
+    var cents = Math.round(+side.cents);
+    return cents === openC || cents === clamp(openC);
+  }
+  function displayOdds(side) {
+    if (atOpening(side) && side && side.openOdds != null && side.openOdds !== '') return String(side.openOdds);
+    return oddsFromCents(side && side.cents);
+  }
+  function moveText(side) {
+    var open = side && side.openOdds != null && side.openOdds !== '' ? String(side.openOdds) : displayOdds(side);
+    if (atOpening(side)) return 'Open ' + open;
+    return 'Open ' + open + ' → Now ' + displayOdds(side);
+  }
   function openingSides(line) {
     return ToriiGolf.marketSides(line).map(function (s) {
-      return { id: s.id, label: s.label, odds: s.odds, cents: s.cents, openOdds: s.odds, openCents: s.cents };
+      return { id: s.id, label: s.label, odds: String(s.odds), cents: s.cents, openOdds: String(s.odds), openCents: s.cents };
     });
   }
   function liveSides(line, book) {
     return openingSides(line).map(function (s) {
       var cur = book && book[s.id];
-      var cents = cur && cur.c >= 8 && cur.c <= 92 ? Math.round(cur.c) : s.cents;
-      return { id: s.id, label: s.label, odds: oddsFromCents(cents), cents: cents, openOdds: s.openOdds, openCents: s.openCents };
+      var cents = cur && +cur.c >= 8 && +cur.c <= 92 ? Math.round(+cur.c) : s.cents;
+      var side = { id: s.id, label: s.label, cents: cents, openOdds: s.openOdds, openCents: s.openCents };
+      side.odds = displayOdds(side);
+      return side;
     });
   }
-  function move(sides, bets, lineIndex) {
+  function handleOf(sides, bets, lineIndex) {
     var handle = {};
     var total = 0;
     (sides || []).forEach(function (s) { handle[s.id] = 0; });
@@ -30,14 +51,26 @@
       handle[b.side] += a;
       total += a;
     });
-    var n = sides.length || 1;
-    return sides.map(function (s) {
-      var share = total ? handle[s.id] / total : 1 / n;
+    return { handle: handle, total: total };
+  }
+  function move(sides, bets, lineIndex) {
+    var bag = handleOf(sides, bets, lineIndex);
+    var n = (sides || []).length || 1;
+    return (sides || []).map(function (s) {
+      var share = bag.total ? bag.handle[s.id] / bag.total : 1 / n;
       var steps = Math.round((share - 1 / n) / 0.10);
       var delta = Math.max(-3, Math.min(3, steps * 2));
-      var cents = clamp(s.cents + delta);
-      return { id: s.id, cents: cents, odds: oddsFromCents(cents), moved: cents !== s.cents };
+      var openC = openCentsOf(s);
+      var cents = clamp(clamp(openC) + delta);
+      var next = { id: s.id, cents: cents, openOdds: s.openOdds, openCents: openC };
+      next.odds = displayOdds(next);
+      next.moved = cents !== Math.round(+s.cents);
+      return next;
     });
+  }
+  function slipsForMarket(sel, lineIndex) {
+    if (!sel || String(sel.line) !== String(lineIndex) || !sel.side) return [];
+    return [String(sel.side)];
   }
   function spark(points) {
     var pts = (points || []).filter(function (p) { return p && Number.isFinite(+p.c); });
@@ -95,8 +128,12 @@
   G.clip = clip;
   G.gameChart = gameChart;
   G.oddsFromCents = oddsFromCents;
+  G.displayOdds = displayOdds;
+  G.moveText = moveText;
+  G.atOpening = atOpening;
   G.openingSides = openingSides;
   G.liveSides = liveSides;
   G.move = move;
+  G.slipsForMarket = slipsForMarket;
   G.spark = spark;
 })(typeof window !== 'undefined' ? (window.BigFourLines = window.BigFourLines || {}) : (globalThis.BigFourLines = globalThis.BigFourLines || {}));
